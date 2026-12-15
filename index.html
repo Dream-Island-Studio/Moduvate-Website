@@ -6,8 +6,8 @@
   <title>Moduvate – Unterweisungen, Lernen und Kundenakademie</title>
   <meta name="description" content="Plane Pflichtunterweisungen, gestalte Lernpfade für dein Team und entdecke die Moduvate Kundenakademie für Produktkurse.">
   <meta property="og:title" content="Moduvate – Unterweisungen, Lernen und Kundenakademie">
-  <meta property="og:description" content="Entdecke die Module und berechne dein Sparpotenzial.">
-  <meta property="og:image" content="assets/unterweisung.webp">
+  <meta property="og:description" content="Teste eine mobile Unterweisung, prüfe die offenen Nachweise und entdecke die Kundenakademie.">
+  <meta property="og:image" content="assets/mobil.webp">
   <meta property="og:locale" content="de_DE">
   <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
@@ -35,23 +35,27 @@
       <section id="start" class="hero">
         <div class="wrap grid">
           <div class="pitch">
-            <div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#learn"></use></svg> Die modulare Lernplattform</div>
-            <h1>Teams unterweisen.<br><span>Kunden schulen.</span></h1>
-            <p>Mit Moduvate behältst du Pflichtunterweisungen im Blick, erstellst Lernpfade für dein Team und bietest Produktkurse in deiner eigenen Kundenakademie an.</p>
+            <div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#learn"></use></svg> Modulare Lernplattform</div>
+            <h1>Einfach unterweisen.<br><span>Überall lernen.</span></h1>
+            <p>Dein Team absolviert Unterweisungen am Smartphone. Du behältst Fristen und Nachweise im Blick und stellst deinen Kunden Produktkurse in der eigenen Akademie bereit.</p>
             <div class="actions">
-              <a class="btn primary" href="#module">Module ansehen <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"></use></svg></a>
+              <button class="btn primary" data-lesson><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play"></use></svg> Demo starten</button>
               <a class="btn outline" href="#rechner"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#calc"></use></svg> Ersparnis berechnen</a>
             </div>
+            <div class="facts"><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#time"></use></svg> 1 Minute</span><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#globe"></use></svg> DE / EN</span><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#tick"></use></svg> Ohne Anmeldung</span></div>
           </div>
           <figure class="scene">
-            <img src="assets/unterweisung.webp" width="1536" height="1024" fetchpriority="high" alt="Eine Ausbilderin und ein Mitarbeiter gehen in einer Werkhalle gemeinsam eine Unterweisung am Tablet durch.">
-            <a class="sample" href="#unterweisungen" aria-label="Beispiel zur Arbeitsschutzunterweisung ansehen">
-              <span class="tile"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#shield"></use></svg></span>
-              <span><strong>Arbeitsschutz</strong><span>6 von 8 abgeschlossen</span></span>
-              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"></use></svg>
-              <progress max="8" value="6" aria-label="75 Prozent abgeschlossen"></progress>
-            </a>
-            <figcaption>KI-generiertes Bild</figcaption>
+            <img class="portrait" src="assets/mobil.webp" width="1254" height="1254" fetchpriority="high" alt="Ein Mitarbeiter im Lager bearbeitet eine kurze Unterweisung am Smartphone.">
+            <button type="button" class="phone" data-lesson aria-label="Unterweisungsdemo starten – Arbeitsschutz im Lager">
+              <span class="phone-head"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#shield"></use></svg> Arbeitsschutz</span>
+              <img src="assets/lager.webp" width="1536" height="1024" alt="">
+              <span class="phone-copy">
+                <strong>Wege im Lager</strong>
+                <span>Was fällt dir auf dem Bild auf?</span>
+                <span class="phone-action">Los geht’s <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"></use></svg></span>
+              </span>
+            </button>
+            <figcaption>KI-generierte Bilder</figcaption>
           </figure>
         </div>
       </section>
@@ -60,7 +64,7 @@
           <span class="row"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#unterweisungen"></use></svg> <span class="status">Coming soon</span></span>
           <h2>Unterweisungen</h2>
           <p>Weise Pflichtinhalte zu und sieh auf einen Blick, welche Nachweise noch fehlen.</p>
-          <span class="more">Nachweise ansehen <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"></use></svg></span>
+          <span class="more">Teamübersicht ansehen <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"></use></svg></span>
         </a>
         <a href="#lernen" class="card">
           <span class="row"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#lernen"></use></svg> <span class="status">Coming soon</span></span>
@@ -80,23 +84,33 @@
           <div class="copy">
             <div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#shield"></use></svg> Unterweisungen</div>
             <h2>Wer braucht noch eine Unterweisung?</h2>
-            <p>Lege fest, welche Teams eine Unterweisung brauchen und bis wann sie fällig ist. Im Beispiel fehlen im Lager noch zwei Nachweise.</p>
+            <p>Lege fest, wer bis wann teilnehmen soll. Teste die Unterweisung als Ben Kaya und sieh danach, wie sich sein Status in der Teamübersicht ändert.</p>
             <ol>
               <li><strong>Inhalte zuweisen</strong><p>Wähle die passende Unterweisung für den Arbeitsplatz.</p></li>
               <li><strong>Fristen verfolgen</strong><p>Erinnere gezielt die Personen, deren Nachweis noch fehlt.</p></li>
               <li><strong>Abschluss dokumentieren</strong><p>Halte auch praktische Abnahmen mit Unterschrift fest.</p></li>
             </ol>
-            <button class="more" data-id="A02">Modul Unterweisungen <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"></use></svg></button>
+            <div class="actions">
+              <button class="btn primary" data-lesson><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play"></use></svg> Als Ben starten</button>
+              <button class="more" data-id="A02">Zum Modul <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"></use></svg></button>
+            </div>
           </div>
           <div class="panel">
             <div class="row"><strong>Arbeitsschutz im Lager</strong><span class="tag">Beispiel</span></div>
-            <div class="row completion"><span>6 von 8 abgeschlossen</span><strong>75 %</strong></div>
+            <div class="row completion" role="status"><span>6 von 8 abgeschlossen</span><strong>75 %</strong></div>
             <progress max="8" value="6" aria-label="Abgeschlossene Unterweisungen"></progress>
             <div class="filters" role="group" aria-label="Nachweise filtern">
               <button aria-pressed="true" data-filter="all">Alle (8)</button>
               <button aria-pressed="false" data-filter="open">Offen (2)</button>
             </div>
             <div id="records" aria-live="polite"></div>
+            <div class="proof" hidden>
+              <strong><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#award"></use></svg> Ben Kaya hat die Demo abgeschlossen.</strong>
+              <div class="row">
+                <a class="more" id="proofFile" download="Moduvate-Demo-Ben-Kaya.txt"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#downfile"></use></svg> Beispielnachweis</a>
+                <button class="more" id="resetLesson"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#reset"></use></svg> Zurücksetzen</button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -104,7 +118,7 @@
         <div class="copy">
           <div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#learn"></use></svg> Lernen</div>
           <h2>Vom ersten Kurstag bis zur Praxis</h2>
-          <p>Beginne mit einer kurzen Lektion, lass dein Team das Gelernte anwenden und stelle eine Frage zum Abschluss. So erkennen Lernende direkt, was sie schon verstanden haben.</p>
+          <p>Ob bei der Einarbeitung oder als Auffrischung zwischendurch, kurze Übungen passen in den Arbeitsalltag. Nach jeder Antwort erfährt dein Team, warum sie richtig oder falsch war.</p>
           <p>Probiere es mit einer Frage aus dem Beispielkurs „Ergonomie am Arbeitsplatz“ aus.</p>
           <button class="more" data-id="A01">Modul Lernmanagement <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"></use></svg></button>
         </div>
@@ -124,9 +138,9 @@
         <div class="wrap grid feature">
           <div class="copy">
             <div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#school"></use></svg> Kundenakademie</div>
-            <h2>Dein Produkt erklärt sich Schritt für Schritt</h2>
+            <h2>Deine Kunden legen selbst los</h2>
             <p>Mit deiner Kundenakademie begleitest du neue Kunden vom ersten Login bis zur selbstständigen Nutzung. Jeder Kunde sieht die Kurse und Downloads, die du für ihn freigibst.</p>
-            <p>Plane kostenlose Einstiegskurse, verkaufe vertiefende Schulungen und mache Zertifikate für deine Kunden überprüfbar.</p>
+            <p>Im Beispiel lernen deine Kunden, Aufgaben im Projekt zu verteilen. Probiere aus, welche Rechte ein neues Teammitglied braucht.</p>
             <button class="more" data-id="F01">Modul Kundenakademie <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"></use></svg></button>
           </div>
           <div class="panel course">
@@ -136,13 +150,14 @@
             </figure>
             <div class="row"><strong>Dein erstes Projekt</strong><span class="tag">Beispielkurs</span></div>
             <details>
-              <summary>Kursinhalt anzeigen <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#down"></use></svg></summary>
+              <summary>Die drei Lektionen <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#down"></use></svg></summary>
               <ol>
                 <li><strong>Arbeitsbereich einrichten</strong><p>Lege ein Projekt an und gib ihm einen Namen.</p></li>
                 <li><strong>Team einladen</strong><p>Lege fest, wer Aufgaben anlegen und bearbeiten darf.</p></li>
                 <li><strong>Erste Aufgabe verteilen</strong><p>Wähle eine zuständige Person und ein Fälligkeitsdatum.</p></li>
               </ol>
             </details>
+            <button class="btn primary" id="tryCourse">Aufgabe testen <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"></use></svg></button>
           </div>
         </div>
       </section>
@@ -208,6 +223,7 @@
           <h2>Häufige Fragen</h2>
           <div>
             <details><summary>Wann kann ich Moduvate nutzen? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>Moduvate ist in Entwicklung. Einen festen Starttermin gibt es noch nicht. Du kannst dir bereits Module merken und mit eigenen Annahmen rechnen.</p></details>
+            <details><summary>Gilt die Demo als Unterweisung? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>Die Demo verwendet fiktive Personen und zeigt nur den Ablauf. Ihr Beispielnachweis ist kein gültiger Schulungsnachweis. Beim Neuladen der Seite wird der Fortschritt zurückgesetzt.</p></details>
             <details><summary>Was kostet Moduvate? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>Die Preise sind noch offen. Im Sparrechner kannst du ausprobieren, bis zu welchem monatlichen Preis sich ein Wechsel für dein Team lohnen würde.</p></details>
             <details><summary>Wo sollen meine Daten liegen? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>Geplant sind Hosting durch Moduvate und der Betrieb auf deinem eigenen Server, auch im Intranet. Welche Variante passt, hängt von deiner IT und deinen Anforderungen ab.</p></details>
             <details><summary>Wird meine Auswahl gespeichert? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>Deine Merkliste und deine eigenen Modulideen bleiben in diesem Browser, sofern lokaler Speicher verfügbar ist. Rechenwerte bleiben nur bis zum Neuladen der Seite erhalten. Diese Vorschau nutzt keine externen Analysedienste.</p></details>

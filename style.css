@@ -78,42 +78,47 @@ nav a { height:100%; position:relative; font-weight:500; color:var(--ink) }
 nav [aria-current] { color:var(--blue); font-weight:600 }
 nav [aria-current]::after { content:""; position:absolute; bottom:0; left:0; width:100%; height:3px; background:var(--blue) }
 .menu { display:none }
-.hero { position:relative; background:var(--canvas); border-bottom:1px solid var(--line) }
-.hero .grid { align-items:center; min-height:clamp(510px,37vw,600px); padding-block:64px }
-.pitch { grid-column:span 7; position:relative; z-index:1; pointer-events:none }
-.pitch > * { width:fit-content; pointer-events:auto }
+.hero {
+  background:linear-gradient(112deg,white 8%,var(--canvas) 48%,var(--ice) 98%);
+  border-bottom:1px solid var(--line);
+}
+.hero .grid { align-items:center; padding-block:56px 72px }
+.pitch { grid-column:span 7 }
 .eyebrow { color:var(--blue); font-weight:600; margin-bottom:16px }
 .eyebrow .icon { width:24px; height:24px }
 .pitch .eyebrow { margin-bottom:24px }
 h1 span { color:var(--blue) }
-.pitch p { max-width:min(495px,85%); margin-top:24px }
+.pitch p { max-width:min(485px,82%); margin-top:24px }
 .pitch .btn { min-height:56px }
-.scene { position:absolute; inset:0 0 0 auto; width:min(63%,1050px) }
-@media (min-width:1900px) {
-  .scene { right:calc((100% - 1900px) / 2); mask-image:linear-gradient(90deg,black 86%,transparent) }
-  .scene figcaption { right:16% }
+.pitch .primary .icon { width:24px; height:24px }
+.facts,.facts span,.phone-head,.phone-action,.proof strong {
+  display:flex; align-items:center; gap:8px;
 }
-.scene img {
-  width:100%; height:100%; object-fit:cover; object-position:60% 36%;
-  mask-image:linear-gradient(90deg, transparent, #0001 11%, #0009 28%, black 47%);
-}
+.facts { color:var(--muted); gap:8px 24px; margin-top:24px; flex-wrap:wrap }
+.facts .icon { width:18px; height:18px; color:var(--teal) }
+.scene { grid-column:span 5; position:relative }
+.portrait { width:100%; aspect-ratio:1.04; object-fit:cover; object-position:60% 36%; border-radius:16px }
 figcaption { font-size:.875rem; line-height:1.25rem; color:white; background:#142B3AD9; padding:4px 8px; border-radius:8px; position:absolute; bottom:16px; right:16px }
-.sample {
-  position:absolute; bottom:9%; left:18%; padding:16px; background:white;
-  display:grid; grid-template-columns:auto 1fr auto; gap:12px 16px; align-items:center;
-  box-shadow:var(--shadow); border-radius:16px; color:var(--ink);
-  border:1px solid var(--line);
+.phone {
+  display:block; position:absolute; left:-26%; bottom:-24px; width:224px;
+  padding:0; border:6px solid var(--ink); border-radius:32px; text-align:left;
+  color:var(--ink); background:white; box-shadow:0 1px 3px #142B3A14,0 12px 32px #142B3A24;
+  overflow:hidden;
 }
-.sample .tile { width:48px; height:48px; color:var(--teal); background:color-mix(in srgb,var(--teal) 10%,white) }
-.sample .tile .icon { width:28px; height:28px }
-.sample strong + span { display:block; font-weight:400; color:var(--muted) }
-.sample > .icon { color:var(--blue) }
-.sample progress { grid-column:1/-1 }
+.phone::before,.phone::after { content:""; display:block; margin-inline:auto; background:var(--ink); border-radius:16px }
+.phone::before { width:64px; height:14px; margin-top:8px }
+.phone::after { width:76px; height:4px; margin-bottom:8px }
+.phone-head { padding:16px; color:var(--blue) }
+.phone img { width:100%; height:130px; object-fit:cover }
+.phone-copy { display:grid; gap:8px; padding:16px; font-weight:400 }
+.phone-action { justify-content:center; background:var(--ice); color:var(--blue); border-radius:8px; padding:10px 8px; font-weight:600; margin-top:8px }
+.phone:focus-visible { outline-offset:4px }
 progress { appearance:none; border:none; accent-color:var(--teal); width:100%; height:8px; border-radius:8px; background:var(--ice); display:block }
 progress::-webkit-progress-bar { background:var(--ice); border-radius:8px }
 progress::-webkit-progress-value { background:var(--teal); border-radius:8px }
 progress::-moz-progress-bar { background:var(--teal); border-radius:8px }
 .pathways .card { grid-column:span 4 }
+.pathways .card:focus-visible { border-color:var(--blue) }
 .pathways .row { align-items:start; gap:8px }
 .pathways .row > .icon { width:104px; height:76px }
 .pathways .status { margin-top:4px }
@@ -214,6 +219,38 @@ dialog::backdrop { background:#142b3a80 }
 #dialogBody > * + * { margin-top:24px }
 #dialogBody h2:first-child { padding-right:24px }
 .demo { background:var(--canvas) }
+.proof { border-top:1px solid var(--line); margin-top:16px; padding-top:16px }
+.proof strong { color:var(--teal) }
+#tryCourse { margin-top:16px }
+dialog:has(.lesson) { max-height:calc(100dvh - 32px); overscroll-behavior:contain }
+.lesson .filters { margin:0 40px 8px 0 }
+.lesson .eyebrow { margin:0 0 4px }
+.lesson .row { margin:16px 0 4px }
+.lesson figure { position:relative; margin:16px 0 }
+.lesson img { width:100%; height:clamp(128px,23dvh,224px); object-fit:cover; object-position:50% 70%; border-radius:8px }
+.lesson figcaption { bottom:4px; right:4px }
+.lesson fieldset { margin-block:8px }
+.lesson legend { margin-bottom:8px }
+.lesson p:not(:empty),.lesson .done { margin:16px 0 }
+.lesson .btn { width:100% }
+.lesson .more { margin-top:8px }
+@media (max-height:740px) {
+  dialog:has(.lesson) { padding:16px 24px }
+  .lesson .filters { margin-top:0 }
+  .lesson img { height:128px }
+  .lesson figure { margin-block:8px }
+  .lesson p:not(:empty) { margin:8px 0 }
+}
+.answer { text-align:left; width:100%; min-height:48px; display:flex; gap:8px; align-items:center; justify-content:space-between; color:var(--ink); border:1px solid var(--muted); border-radius:8px; padding:8px 12px; font-weight:400 }
+.answer + .answer { margin-top:8px }
+.answer[aria-pressed=true] { border-color:var(--blue); background:var(--ice) }
+.answer:disabled { cursor:default }
+.answer:disabled[aria-pressed=true] { border-color:var(--teal); color:var(--teal); background:white }
+@media (max-width:399px) {
+  .lesson .btn { padding-inline:8px; white-space:normal; gap:4px }
+  .lesson .filters button { padding:8px 12px }
+  #backToCourse { padding-inline:8px }
+}
 .demo .row { margin-top:16px }
 
 #draft button { margin-top:24px }
@@ -225,6 +262,8 @@ dialog::backdrop { background:#142b3a80 }
   .card:hover { border-color:var(--blue) }
   nav a:hover,summary:hover { color:var(--blue) }
   .more:hover { text-decoration:underline; text-underline-offset:4px }
+  .phone:hover .phone-action { background:var(--blue); color:white }
+  .answer:enabled:hover { background:var(--ice) }
 }
 @media (max-width:1150px) {
   .card { grid-column:span 4 }
@@ -232,7 +271,9 @@ dialog::backdrop { background:#142b3a80 }
   .pathways .row > .icon {width:88px; height:68px}
   nav {gap:16px}
   .head .brand {width:160px}
-  .sample { left:23%; bottom:6% }
+  .phone { width:208px; left:-24% }
+  .phone img { height:112px }
+  .portrait { aspect-ratio:.86 }
   .pitch .actions { gap:8px }
   .pitch p { max-width:80% }
 }
@@ -240,13 +281,18 @@ dialog::backdrop { background:#142b3a80 }
   .grid { grid-template-columns:repeat(8,minmax(0,1fr)) }
   #costs,.result,.copy,.panel,#lernen .copy,.quiz,#bildung > div:first-child,#bildung > div:last-child { grid-column:span 4; grid-row:auto }
   .pitch { grid-column:span 5 }
-  .pitch p { max-width:82% }
+  .pitch p { max-width:76% }
   .pitch .actions { align-items:start; flex-direction:column; gap:8px }
   .pitch .actions .btn { width:248px }
-  .scene { width:58% }
-  .scene img { object-position:55% center }
-  .hero .grid { min-height:0; padding-block:40px }
-  .sample { left:10%; bottom:12% }
+  .scene { grid-column:span 3; margin-left:-24% }
+  .portrait { aspect-ratio:.77; object-position:67% 50% }
+  .phone { width:176px; left:-14%; bottom:-24px; border-width:5px; border-radius:24px }
+  .phone-head { padding:12px 8px; gap:4px; justify-content:center }
+  .phone img { height:100px }
+  .phone-copy { padding:12px; gap:4px }
+  .phone-copy > span:not(.phone-action) { display:none }
+  .hero .grid { padding-block:48px 64px }
+  .facts { gap:8px 16px; max-width:76% }
   .pathways .card { grid-column:1/-1; display:grid; grid-template-columns:144px 1fr; gap:8px 24px }
   .pathways .card .row { grid-row:span 3; margin:0; align-content:center; justify-content:center }
   .pathways h2+p,.pathways .card .more { margin:0 }
@@ -263,10 +309,9 @@ dialog::backdrop { background:#142b3a80 }
   .fields,.toolbar { grid-template-columns:1fr }
   #faq h2,#faq .grid > div { grid-column:1/-1 }
 }
-@media (min-width:768px) and (max-width:940px) {
+@media (min-width:768px) and (max-width:1023px) {
   h1,.number { font-size:2.25rem; line-height:2.5rem }
-  .pitch p { max-width:76% }
-  .scene img { object-position:65% center; mask-image:linear-gradient(90deg,transparent 8%,black 42%) }
+  .phone { left:-16%; bottom:-24px }
 }
 @media (max-width:767px) {
   :root { --header:72px; --gap:16px; --edge:16px; --space:32px }
@@ -276,18 +321,26 @@ dialog::backdrop { background:#142b3a80 }
   .login .icon {display:none}
   .menu {flex:none}
   h1,.number {font-size:2.25rem; line-height:2.5rem}
-  .hero .grid { padding-block:32px 0; gap:24px; width:100% }
-  .pitch { grid-column:1/-1; padding-inline:var(--edge) }
+  .hero .grid { padding-block:32px 56px; gap:32px }
+  .pitch { grid-column:1/-1 }
   .pitch p,.pitch .eyebrow { margin-block:16px; max-width:100% }
   .pitch .eyebrow { margin-top:0 }
   .actions { margin-top:24px }
   .pitch .actions { gap:8px }
   .actions .btn,.pitch .actions { width:100% }
   .pitch .actions .btn { width:100% }
-  .scene { position:relative; grid-column:1/-1; width:auto; padding-bottom:64px }
-  .scene img { height:auto; max-height:430px; mask-image:linear-gradient(transparent, black 16%); object-position:70% 40% }
-  .sample { left:16px; bottom:16px; right:16px; padding:12px; gap:8px; max-width:360px; margin:auto }
-  .scene figcaption { top:16px; bottom:auto; left:16px; right:auto }
+  .scene { grid-column:1/-1; margin:0 auto; width:100%; max-width:500px; padding-left:16% }
+  .portrait { aspect-ratio:.88; min-height:292px; max-height:430px; object-position:67% 50% }
+  .phone { left:0; bottom:-24px; width:158px }
+  .phone-head { padding:8px 4px }
+  .phone-head .icon { display:none }
+  .phone img { height:84px }
+  .phone-copy { padding:8px; line-height:1.25rem }
+  .phone-copy strong { font-weight:600; letter-spacing:-.03em }
+  .phone-action { margin-top:4px; min-height:44px }
+  .scene figcaption { right:0; bottom:-28px; color:var(--muted); background:none; padding:0 }
+  .facts { max-width:none; gap:8px 16px; margin-top:16px }
+  .facts span {gap:4px}
   .pathways .card { display:flex }
   .pathways .card .row { justify-content:space-between; margin-bottom:8px }
   .pathways .card .more { margin-top:8px }
@@ -307,8 +360,9 @@ dialog::backdrop { background:#142b3a80 }
 @media (max-width:399px) {
   .login {padding:0 4px}
   .pathways h2 { font-size:2rem; hyphens:auto }
-  .sample { grid-template-columns:auto 1fr }
-  .sample > .icon { display:none }
+  .hero .grid { padding-bottom:72px }
+  .scene figcaption { bottom:-54px }
+  .scene { padding-left:12% }
   .pitch h1 { letter-spacing:-.05em }
   .result strong,.result span {min-width:0}
   #dialogBody .actions .btn {padding-inline:8px; gap:4px}

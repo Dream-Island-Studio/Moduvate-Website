@@ -80,7 +80,7 @@ $('#clear').onclick = () => { clearFilters(); query.focus(); };
 function show(body) {
   $('#dialogBody').innerHTML = body;
   if (!dialog.open) dialog.showModal();
-  $('.dismiss').focus();
+  if (!$('.lesson')) $('.dismiss').focus();
 }
 $('.dismiss').onclick = () => dialog.close();
 dialog.addEventListener('close', () => {
@@ -107,7 +107,7 @@ function showModule(item) {
     <h2 id="title">${escapeHTML(item.name)}</h2>
     <p>${escapeHTML(item.text)}</p>
     ${demo ? `<div class="demo"><strong>Beispiel · ${demo[0]}</strong>
-      <div class="row"><span>${demo[1]}</span><b>${demo[2]} %</b></div>
+      <div class="row"><span>${demo[1]}</span><b>${demo[2].toLocaleString("de-DE")} %</b></div>
       <progress value="${demo[2]}" max="100" aria-label="${demo[1]}"></progress></div>` : ''}
     <div class="actions">
       <button class="btn primary" id="toggle">${icon(marked ? 'check':'saved')}${marked ? 'Aus Liste nehmen':'Modul merken'}</button>
@@ -166,7 +166,7 @@ $('#login').onclick = () => show(`<span class="status">Coming soon</span>
   <h2 id="title">Anmeldung</h2><p>Moduvate ist noch in Entwicklung. Bis zum Start kannst du alle geplanten Module ohne Konto entdecken und dir deine Favoriten merken.</p>
   <a class="btn primary" href="#module">Module ansehen ${icon('arrow')}</a>`);
 $('#credits').onclick = () => show(`<h2 id="title">Bildnachweise</h2>
-  <p>Die Bilder der Unterweisung und des Kursleiters wurden mit OpenAI ImageGen erstellt. Die Personen und Szenen sind fiktiv.</p>
+  <p>Die Bilder des Mitarbeiters, des Lagergangs und des Kursleiters wurden mit OpenAI ImageGen erstellt. Die Personen und Szenen sind fiktiv.</p>
   <p>Die drei Themenillustrationen, Icons und Balkengrafiken entstanden mit VectorCraft. Die Wortmarke stammt von Moduvate.</p>
   <a class="more" href="assets/Inter-LICENSE.txt">Schriftlizenz Inter ${icon('arrow')}</a>`);
 
@@ -237,6 +237,216 @@ checkAnswer.onclick = () => {
     quiz.disabled = true;
     checkAnswer.textContent = 'Noch einmal üben';
   }
+};
+
+// The training and its record are fictional and last only until reload.
+const training = {
+  de: {
+    title: 'Arbeitsschutz im Lager', again: 'Demo wiederholen', next: 'Weiter', ready: 'Demo abschließen',
+    caption: 'KI-generiertes Bild', prompt: 'Frage',
+    picture: 'Ein Karton steht zwischen den gelben Markierungen eines Gehwegs.',
+    label: 'Demo als Ben Kaya', finish: 'Unterweisung geschafft!',
+    summary: 'Ben Kaya ist jetzt in der Teamübersicht als erledigt markiert. Nur noch ein Nachweis fehlt.',
+    note: 'Das ist eine Vorschau und kein gültiger Schulungsnachweis.',
+    team: 'Teamübersicht ansehen',
+    questions: [
+      {
+        title: 'Was fällt dir im Bild auf?',
+        answers: ['Ein Karton blockiert den Gehweg.', 'Der markierte Gehweg ist frei.'],
+        correct: 0,
+        hint: 'Schau zwischen die beiden gelben Linien. Ist der Weg durchgehend frei?',
+        reason: 'Richtig! Auch ein einzelner Karton auf dem Gehweg kann zur Stolperfalle werden.',
+      },
+      {
+        title: 'Wo gehört eine Lieferung hin?',
+        answers: ['An den Rand des Gehwegs.', 'Auf die vorgesehene Abstellfläche.'],
+        correct: 1,
+        hint: 'Auch der Rand des Gehwegs muss frei bleiben. Versuche es noch einmal.',
+        reason: 'Genau. Abstellflächen halten die markierten Wege für alle frei.',
+      },
+    ],
+  },
+  en: {
+    title: 'Warehouse safety', again: 'Repeat demo', next: 'Continue', ready: 'Complete demo',
+    caption: 'AI-generated image', prompt: 'Question',
+    picture: 'A box stands between the yellow lines of a pedestrian walkway.',
+    label: 'Demo as Ben Kaya', finish: 'Training complete!',
+    summary: 'Ben Kaya is now marked as done in the team overview. Only one record is still missing.',
+    note: 'This example is not valid proof of training.',
+    team: 'View team overview',
+    questions: [
+      {
+        title: 'What do you notice in the picture?',
+        answers: ['A box is blocking the walkway.', 'The marked walkway is clear.'],
+        correct: 0,
+        hint: 'Look between the two yellow lines. Is the whole walkway clear?',
+        reason: 'Correct! Even a single box on the walkway can be a tripping hazard.',
+      },
+      {
+        title: 'Where should a delivery be placed?',
+        answers: ['Along the edge of the walkway.', 'In the designated storage area.'],
+        correct: 1,
+        hint: 'The edge of the walkway must stay clear too. Try again.',
+        reason: 'Exactly. Designated storage areas keep marked walkways clear for everyone.',
+      },
+    ],
+  },
+};
+let language = 'de';
+let step = 0;
+let choice = null;
+
+function drawLesson() {
+  const copy = training[language];
+  const question = copy.questions[step];
+  const correct = question && choice === question.correct;
+  const total = copy.questions.length;
+  const completed = correct ? step + 1 : step;
+  const last = step === total - 1;
+  const body = question ? `
+    <div class="row"><strong>${copy.prompt} ${step + 1} / ${total}</strong><span>${completed / total * 100} %</span></div>
+    <progress max="${total}" value="${completed}" aria-label="${copy.title}"></progress>
+    <figure>
+      <img src="assets/lager.webp" width="1536" height="1024" alt="${copy.picture}">
+      <figcaption>${copy.caption}</figcaption>
+    </figure>
+    <fieldset>
+      <legend>${question.title}</legend>
+      ${question.answers.map((answer,i) =>
+        `<button class="answer" data-option="${i}" aria-pressed="${choice === i}" ${correct ? 'disabled' : ''}>${answer}${choice === i ? icon(correct ? 'tick' : 'close') : ''}</button>`
+      ).join('')}
+    </fieldset>
+    <p role="status" id="lessonFeedback">${choice === null ? '' : correct ? question.reason : question.hint}</p>
+    ${correct ? `<button class="btn primary" id="nextStep">${last ? copy.ready : copy.next} ${icon('arrow')}</button>` : ''}
+  ` : `
+    <div class="done">${icon('award')} <strong>${copy.finish}</strong></div>
+    <p>${copy.summary}</p>
+    <p>${copy.note}</p>
+    <a class="btn primary" href="#unterweisungen">${copy.team} ${icon('arrow')}</a>
+    <button class="more" id="repeatLesson">${icon('reset')} ${copy.again}</button>
+  `;
+  show(`<div class="lesson" lang="${language}">
+    <div class="filters" role="group" aria-label="Sprache / Language">
+      <button lang="de" data-language="de" aria-pressed="${language === 'de'}">DE</button>
+      <button lang="en" data-language="en" aria-pressed="${language === 'en'}">EN</button>
+    </div>
+    <span class="eyebrow">${copy.label}</span>
+    <h2 tabindex="-1" id="title">${copy.title}</h2>
+    ${body}
+  </div>`);
+  for (const button of dialog.querySelectorAll('[data-language]')) {
+    button.onclick = () => {
+      language = button.dataset.language;
+      drawLesson();
+      dialog.querySelector('[aria-pressed=true]').focus();
+    };
+  }
+  for (const button of dialog.querySelectorAll('[data-option]')) {
+    button.onclick = () => {
+      choice = Number(button.dataset.option);
+      drawLesson();
+      const next = $('#nextStep');
+      const focusTarget = next || dialog.querySelector('[data-option][aria-pressed=true]');
+      focusTarget.setAttribute('aria-describedby', 'lessonFeedback');
+      focusTarget.focus();
+      dialog.querySelector('[role=status]').scrollIntoView({block:'nearest'});
+    };
+  }
+  if (!question) $('#repeatLesson').onclick = () => {
+    resetTraining();
+    drawLesson();
+  };
+  if (correct) $('#nextStep').onclick = () => {
+    step++;
+    choice = null;
+    if (last) setCompleted(true);
+    drawLesson();
+  };
+  $('#title').focus({preventScroll:true});
+  dialog.scrollTop = 0;
+}
+
+function setCompleted(done) {
+  const ben = participants.find(([name]) => name === 'Ben Kaya');
+  ben[1] = done;
+  const count = participants.filter(([,complete]) => complete).length;
+  const total = participants.length;
+  const percent = Math.round(count / total * 1000) / 10;
+  const label = count + ' von ' + total + ' abgeschlossen';
+  $('.completion span').textContent = label;
+  $('.completion strong').textContent = percent.toLocaleString('de-DE') + ' %';
+  $('#unterweisungen progress').value = count;
+  $('[data-filter=open]').textContent = 'Offen (' + (total-count) + ')';
+  examples.A02 = ['Arbeitsschutz im Lager', label, percent];
+  $('#unterweisungen .copy > p').textContent = done
+    ? 'Ben Kaya hat die Beispielunterweisung abgeschlossen. Filtere die Liste nach offenen Nachweisen, um zu sehen, wen du noch erinnern müsstest.'
+    : originalIntro;
+  $('#unterweisungen [data-lesson]').innerHTML = done
+    ? icon('award') + 'Ergebnis ansehen' : icon('play') + 'Als Ben starten';
+  $('.hero [data-lesson]').innerHTML = done
+    ? icon('award') + 'Demo-Ergebnis' : icon('play') + 'Demo starten';
+  $('.phone-action').innerHTML = done
+    ? icon('tick') + 'Erledigt' : 'Los geht’s ' + icon('arrow');
+  $('.phone').setAttribute('aria-label', done
+    ? 'Demo-Ergebnis ansehen' : 'Unterweisungsdemo starten – Arbeitsschutz im Lager');
+  $('.proof').hidden = !done;
+  if (done) {
+    const record = [
+      'MODUVATE · DEMO · KEIN GÜLTIGER SCHULUNGSNACHWEIS',
+      'Fiktive Person: Ben Kaya', 'Beispielkurs: Arbeitsschutz im Lager',
+      'Sprache: ' + language.toUpperCase(), 'Wissensfragen: 2 von 2 gelöst',
+      'Abgeschlossen am ' + new Date().toLocaleString('de-DE'),
+      'Diese Datei dient ausschließlich zur Veranschaulichung der Produktvorschau.',
+    ].join('\n');
+    $('#proofFile').href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(record);
+  } else $('#proofFile').removeAttribute('href');
+  filterRecords('all');
+}
+
+const originalIntro = $('#unterweisungen .copy > p').textContent;
+for (const button of document.querySelectorAll('[data-lesson]')) {
+  button.onclick = drawLesson;
+}
+function resetTraining() {
+  step = 0;
+  choice = null;
+  setCompleted(false);
+}
+$('#resetLesson').onclick = () => {
+  resetTraining();
+  $('#unterweisungen [data-lesson]').focus();
+  notify('Demo zurückgesetzt');
+};
+
+$('#tryCourse').onclick = () => {
+  show(`<span class="tag">Beispielkurs · Lektion 2</span>
+    <h2 id="title">Team einladen</h2>
+    <p>Emma soll Aufgaben in deinem Projekt anlegen und bearbeiten. Die Abrechnung und die Zugriffsrechte verwaltest du selbst.</p>
+    <fieldset>
+      <legend>Welche Rolle gibst du Emma?</legend>
+      <button class="answer" data-role="guest">Gast · Nur lesen</button>
+      <button class="answer" data-role="member">Mitglied · Aufgaben bearbeiten</button>
+      <button class="answer" data-role="admin">Admin · Alle Rechte</button>
+    </fieldset>
+    <p role="status" id="courseFeedback"></p>
+    <button class="btn primary" id="backToCourse" hidden>Zum Kursinhalt ${icon('arrow')}</button>`);
+  const feedback = {
+    guest: 'Als Gast kann Emma nur mitlesen. Wähle eine Rolle, mit der sie auch Aufgaben anlegen kann.',
+    member: 'Genau! Als Mitglied kann Emma Aufgaben bearbeiten. Die Verwaltung bleibt bei dir.',
+    admin: 'Als Admin könnte Emma auch die Abrechnung ändern. Welche Rolle reicht für ihre Aufgaben aus?',
+  };
+  const roles = dialog.querySelectorAll('[data-role]');
+  for (const option of roles) option.onclick = () => {
+    for (const other of roles) other.setAttribute('aria-pressed',String(other === option));
+    $('#courseFeedback').textContent = feedback[option.dataset.role];
+    $('#backToCourse').hidden = option.dataset.role !== 'member';
+    $('#courseFeedback').scrollIntoView({block:'nearest'});
+  };
+  $('#backToCourse').onclick = () => {
+    dialog.close();
+    $('.course details').open = true;
+    $('.course summary').focus();
+  };
 };
 
 const sections = ['start','unterweisungen','lernen','kundenakademie','bildung','rechner','faq'];

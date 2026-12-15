@@ -12,14 +12,15 @@ export const groups = {
 };
 
 const profiles = [
+  ['A02', 'Unterweisungen', 'Weise Pflichtunterweisungen zu und halte Fristen und praktische Nachweise fest.', 'shield'],
   ['A01', 'Lernmanagement', 'Erstelle Kurse, verteile Lerninhalte und verfolge den Lernfortschritt deines Teams.'],
-  ['D01', 'Personalmanagement', 'Verwalte Personalakten, Urlaub und Arbeitszeiten an einem Ort.'],
-  ['E04', 'Projektmanagement', 'Plane Projekte, verteile Aufgaben und behalte Termine und Budgets im Blick.'],
-  ['B03', 'Qualitätsmanagement', 'Plane Prüfungen, dokumentiere Abweichungen und verfolge Maßnahmen.'],
-  ['A02', 'Unterweisungen', 'Weise Pflichtunterweisungen zu und halte Fristen und praktische Nachweise fest.'],
+  ['F01', 'Kundenakademie', 'Biete im Kundenportal Produktkurse, Zertifikatsprüfungen und geschützte Downloads an.', 'school'],
   ['A03', 'Microlearning', 'Übe mit Lernkarten und kleinen Duellen. Wiederhole Inhalte passend zum Lernstand.'],
   ['A04', 'Weiterbildung', 'Vergleiche Kompetenzen mit Anforderungen und plane Seminare vor Ablauf der Nachweise.'],
   ['A05', 'Berufsausbildung', 'Plane Stationen im Betrieb und gib digitale Berichtshefte frei.'],
+  ['D01', 'Personalmanagement', 'Verwalte Personalakten, Urlaub und Arbeitszeiten an einem Ort.'],
+  ['E04', 'Projektmanagement', 'Plane Projekte, verteile Aufgaben und behalte Termine und Budgets im Blick.'],
+  ['B03', 'Qualitätsmanagement', 'Plane Prüfungen, dokumentiere Abweichungen und verfolge Maßnahmen.'],
   ['B01', 'Arbeitsprozesse', 'Führe dein Team mit Anweisungen und Freigaben Schritt für Schritt durch Aufgaben.'],
   ['B02', 'Wartung & Anlagen', 'Plane Wartungen, teile Aufträge zu und erfasse Ersatzteile und Ausfallzeiten.'],
   ['B04', 'Arbeitsschutz', 'Dokumentiere Gefährdungen, Begehungen und Vorfälle und leite Maßnahmen ein.'],
@@ -34,7 +35,6 @@ const profiles = [
   ['E05', 'Teamarbeit', 'Verbinde Chats, Videokonferenzen und gemeinsame Whiteboards mit deinen Terminen.', 'chat'],
   ['E06', 'Ressourcen & Inventar', 'Reserviere Räume und Geräte und verfolge Ausgaben, Rückgaben und Schäden.', 'box'],
   ['E07', 'Support & Tickets', 'Bündele Anfragen, weise Tickets zu und verfolge die Antwortfristen.', 'chat'],
-  ['F01', 'Kundenportal', 'Biete externe Kurse, Zertifikatsprüfungen und geschützte Downloads an.', 'school'],
   ['F02', 'KI-Assistenz', 'Lass dir Texte übersetzen oder Gespräche transkribieren und prüfe das Ergebnis vor der Freigabe.'],
   ['G01', 'Buchhaltung', 'Erfasse Belege und Buchungen und behalte offene Rechnungen im Blick.'],
   ['G02', 'Warenwirtschaft', 'Plane den Einkauf, überwache Lagerbestände und organisiere Retouren.', 'box'],

@@ -60,7 +60,6 @@ function render() {
   $('#count').textContent = list.length + (list.length === 1 ? ' Modul' : ' Module');
   $('#results').innerHTML = list.map(card).join('');
   $('#empty').hidden = list.length > 0;
-  $('#featured').innerHTML = modules.slice(0,4).map(card).join('');
 }
 
 function clearFilters() {
@@ -94,7 +93,8 @@ const examples = {
   E05: ['Teamrunde am Freitag', 'Zusagen', 60],
   K15: ['Unterweisungen im Team', 'Nachweise eingegangen', 80],
   D01: ['Neue Personalakte', 'Angaben vollständig', 50],
-  A02: ['Erster Arbeitstag', 'Unterweisung abgeschlossen', 100],
+  A02: ['Arbeitsschutz im Lager', '6 von 8 abgeschlossen', 75],
+  F01: ['Dein erstes Projekt', '2 von 3 Lektionen', 67],
   E04: ['Website überarbeiten', 'Aufgaben erledigt', 40],
   B03: ['Wareneingang prüfen', 'Prüfschritte erledigt', 80],
 };
@@ -166,8 +166,8 @@ $('#login').onclick = () => show(`<span class="status">Coming soon</span>
   <h2 id="title">Anmeldung</h2><p>Moduvate ist noch in Entwicklung. Bis zum Start kannst du alle geplanten Module ohne Konto entdecken und dir deine Favoriten merken.</p>
   <a class="btn primary" href="#module">Module ansehen ${icon('arrow')}</a>`);
 $('#credits').onclick = () => show(`<h2 id="title">Bildnachweise</h2>
-  <p>Die Illustrationen zur Plattform und zur Einarbeitung wurden mit OpenAI ImageGen erstellt. Sie zeigen fiktive Szenen.</p>
-  <p>Icons und Balkengrafik entstanden mit VectorCraft. Die Wortmarke stammt von Moduvate.</p>
+  <p>Die Bilder der Unterweisung und des Kursleiters wurden mit OpenAI ImageGen erstellt. Die Personen und Szenen sind fiktiv.</p>
+  <p>Die drei Themenillustrationen, Icons und Balkengrafiken entstanden mit VectorCraft. Die Wortmarke stammt von Moduvate.</p>
   <a class="more" href="assets/Inter-LICENSE.txt">Schriftlizenz Inter ${icon('arrow')}</a>`);
 
 function setMenu(open) {
@@ -195,7 +195,51 @@ document.addEventListener('click', e => {
   }
 });
 
-const sections = ['start','rechner','ablauf','faq'];
+const participants = [
+  ['Anna Berg', true], ['Ben Kaya', false], ['Carla Roth', true], ['David Lang', true],
+  ['Elif Meier', true], ['Jonas Stern', false], ['Lina Wolf', true], ['Noah Braun', true],
+];
+function filterRecords(filter) {
+  for (const button of document.querySelectorAll('[data-filter]')) {
+    button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
+  }
+  $('#records').innerHTML = participants.filter(([, done]) => filter === 'all' || !done)
+    .map(([name, done]) => `<div class="row"><span>${name}</span>${done
+      ? '<span class="done">' + icon('check') + 'Erledigt</span>'
+      : '<span class="status">Offen</span>'}</div>`).join('');
+}
+for (const button of document.querySelectorAll('[data-filter]')) {
+  button.onclick = () => filterRecords(button.dataset.filter);
+}
+filterRecords('all');
+
+const checkAnswer = $('#checkAnswer');
+const quiz = $('.quiz fieldset');
+quiz.onchange = () => {
+  checkAnswer.disabled = false;
+  $('#feedback').textContent = '';
+};
+checkAnswer.onclick = () => {
+  if (quiz.disabled) {
+    quiz.disabled = false;
+    quiz.querySelector(':checked').checked = false;
+    checkAnswer.disabled = true;
+    checkAnswer.textContent = 'Antwort prüfen';
+    $('#feedback').textContent = '';
+    quiz.querySelector('input').focus();
+    return;
+  }
+  const correct = quiz.querySelector(':checked').value === 'side';
+  $('#feedback').textContent = correct
+    ? 'Richtig! Seitliches Tageslicht verringert Blendung und Spiegelungen auf dem Bildschirm.'
+    : 'Versuch es noch einmal. Licht von vorn kann blenden, Licht von hinten spiegelt sich oft im Bildschirm.';
+  if (correct) {
+    quiz.disabled = true;
+    checkAnswer.textContent = 'Noch einmal üben';
+  }
+};
+
+const sections = ['start','unterweisungen','lernen','kundenakademie','bildung','rechner','faq'];
 function active(id) {
   for (const link of nav.children) {
     if (link.hash === '#' + id) link.setAttribute('aria-current','page');
@@ -203,11 +247,11 @@ function active(id) {
   }
 }
 function route() {
-  const id = location.hash.slice(1) || 'start';
+  const id = location.hash === '#ablauf' ? 'unterweisungen' : location.hash.slice(1) || 'start';
   const catalog = id === 'module';
   $('#catalog').hidden = !catalog;
   $('#home').hidden = catalog;
-  document.title = catalog ? 'Modulübersicht – Moduvate' : 'Moduvate – Modulare Software für dein Team';
+  document.title = catalog ? 'Modulübersicht – Moduvate' : 'Moduvate – Unterweisungen, Lernen und Kundenakademie';
   active(id);
   const target = sections.includes(id) ? $('#' + id) : $('#main');
   if (location.hash) {

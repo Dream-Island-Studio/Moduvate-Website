@@ -25,4 +25,39 @@
   <symbol id="time" viewBox="204 156 24 24"><path d="M216 158 C202.7 158 202.7 178 216 178 C229.3 178 229.3 158 216 158 Z M216 163 L216 168 L220 170" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="link" viewBox="252 156 24 24"><path d="M262 170 C260 168 260.333 165.667 263 163 L266 160 C271 155 278 162 272 167 L270 169 M266 166 C268 168 267.667 170.333 265 173 L262 176 C257 181 250 174 256 169 L258 167" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="bar" viewBox="4 216 296 16" preserveAspectRatio="none"><path d="M12 216 L292 216 C297.333 216 300 218.667 300 224 C300 229.333 297.333 232 292 232 L12 232 C6.667 232 4 229.333 4 224 C4 218.667 6.667 216 12 216 Z" fill="currentColor"/></symbol>
+  <symbol id="unterweisungen" viewBox="12 270 112 82">
+    <path id="learn0part0" d="M37 284 L80 284 C82.667 284 84 285.667 84 289 L84 340 C84 342.667 82.667 344 80 344 L37 344 C34.333 344 33 342.667 33 340 L33 289 C33 285.667 34.333 284 37 284 Z" fill="#287cb9" stroke="#216b9f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect id="learn0part1" x="38" y="289" width="41" height="49" fill="#ffffff"/>
+    <path id="learn0part2" d="M47 280 L54 280 C54 273 64 273 64 280 L70 280 L70 289 L47 289 Z" fill="#e7f2fa" stroke="#216b9f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="learn0part3" d="M44 299 L47 302 L52 296 M44 311 L47 314 L52 308 M44 323 L47 326 L52 320" fill="none" stroke="#147970" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="learn0part4" d="M57 300 L71 300 M57 312 L66 312 M57 324 L63 324" fill="none" stroke="#216b9f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="learn0part5" d="M63 334 C63 319.333 70.333 312 85 312 C99 312 106.333 319.333 107 334 Z" fill="#e4a04b" stroke="#142b3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="learn0part6" d="M79 324 L77 312 C82.333 310 87.667 310 93 312 L91 324" fill="#e4a04b" stroke="#142b3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect id="learn0part7" x="59" y="334" width="52" height="6" fill="#e4a04b" stroke="#142b3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="learn0part8" d="M71 330 L75 330 M96 330 L100 330" fill="none" stroke="#142b3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="learn0part9" d="M101 293 L108 286 M106 301 L116 299 M93 288 L95 280" fill="none" stroke="#287cb9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="lernen" viewBox="162 270 112 82">
+    <polygon id="learn1part0" points="175,314 214,310 257,314 257,341 218,347 175,341" fill="#147970" stroke="#147970" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="learn1part1" d="M180 307 C192 305.667 204 308 216 314 C226.667 308 238.667 305.667 252 307 L252 336 C238.667 334.667 226.667 337 216 343 C204 337 192 334.667 180 336 Z" fill="#ffffff" stroke="#147970" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="learn1part2" d="M216 316 L216 343 M187 318 L205 322 M187 325 L205 329 M227 322 L244 318 M227 329 L244 325" fill="none" stroke="#147970" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="learn1part3" d="M194 291 L239 291 L239 306 C223 313.333 208 313.333 194 306 Z" fill="#e7f2fa" stroke="#147970" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon id="learn1part4" points="179,289 217,275 256,289 217,302" fill="#147970" stroke="#147970" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline id="learn1part5" points="216,289 248,292 248,302" fill="none" stroke="#e4a04b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon id="learn1part6" points="248,300 251,308 245,308" fill="#e4a04b" stroke="#e4a04b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="learn1part7" d="M172 292 L167 287 M173 301 L166 301 M261 300 L267 296 M262 308 L270 308" fill="none" stroke="#147970" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="kundenakademie" viewBox="312 270 112 82">
+    <path id="learn2part0" d="M335 283 L404 283 C407.333 283 409 284.667 409 288 L409 330 L330 330 L330 288 C330 284.667 331.667 283 335 283 Z" fill="#216b9f" stroke="#216b9f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect id="learn2part1" x="335" y="288" width="69" height="37" fill="#ffffff"/>
+    <path id="learn2part2" d="M321 330 L417 330 C416.333 336 414 339 410 339 L329 339 C325 339 322.333 336 321 330 Z" fill="#e7f2fa" stroke="#216b9f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <line id="learn2part3" x1="358" y1="333" x2="380" y2="333" fill="none" stroke="#216b9f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="learn2part4" d="M355 293 C336 293 336 320 355 320 C374 320 374 293 355 293 Z" fill="#e7f2fa"/>
+    <polygon id="learn2part5" points="352,300 361,306 352,313" fill="#287cb9" stroke="#287cb9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="learn2part6" d="M375 297 L396 297 M375 304 L392 304 M375 311 L387 311" fill="none" stroke="#216b9f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon id="learn2part7" points="391,328 387,347 396,342 400,349 404,329" fill="#e4a04b" stroke="#142b3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="learn2part8" d="M399 311 C380 311 380 338 399 338 C418 338 418 311 399 311 Z" fill="#e4a04b" stroke="#142b3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline id="learn2part9" points="393,324 397,328 405,320" fill="none" stroke="#142b3a" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="learn2part10" d="M325 277 L320 272 M319 285 L314 284 M415 280 L421 275" fill="none" stroke="#287cb9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
 </svg>

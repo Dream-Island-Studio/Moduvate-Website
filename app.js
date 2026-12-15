@@ -1,4 +1,5 @@
 import {groups, modules} from './modules.js';
+import {initPlanner} from './planner.js';
 import {initCalculator} from './calculator.js';
 
 const $ = selector => document.querySelector(selector);
@@ -166,7 +167,7 @@ $('#login').onclick = () => show(`<span class="status">Coming soon</span>
   <h2 id="title">Anmeldung</h2><p>Moduvate ist noch in Entwicklung. Bis zum Start kannst du alle geplanten Module ohne Konto entdecken und dir deine Favoriten merken.</p>
   <a class="btn primary" href="#module">Module ansehen ${icon('arrow')}</a>`);
 $('#credits').onclick = () => show(`<h2 id="title">Bildnachweise</h2>
-  <p>Die Bilder des Mitarbeiters, des Lagergangs und des Kursleiters wurden mit OpenAI ImageGen erstellt. Die Personen und Szenen sind fiktiv.</p>
+  <p>Der Pinguin, die Berglandschaft und die Fotos in den Beispielen wurden mit OpenAI ImageGen erstellt. Die Personen und Szenen sind fiktiv. Eigene Logos werden nur lokal angezeigt.</p>
   <p>Die drei Themenillustrationen, Icons und Balkengrafiken entstanden mit VectorCraft. Die Wortmarke stammt von Moduvate.</p>
   <a class="more" href="assets/Inter-LICENSE.txt">Schriftlizenz Inter ${icon('arrow')}</a>`);
 
@@ -221,6 +222,7 @@ quiz.onchange = () => {
 };
 checkAnswer.onclick = () => {
   if (quiz.disabled) {
+    $('#continuePath').hidden = true;
     quiz.disabled = false;
     quiz.querySelector(':checked').checked = false;
     checkAnswer.disabled = true;
@@ -234,10 +236,66 @@ checkAnswer.onclick = () => {
     ? 'Richtig! Seitliches Tageslicht verringert Blendung und Spiegelungen auf dem Bildschirm.'
     : 'Versuch es noch einmal. Licht von vorn kann blenden, Licht von hinten spiegelt sich oft im Bildschirm.';
   if (correct) {
+    earnStar(1);
+    $('#feedback').textContent += ' Du hast den Stern für diese Station verdient.';
+    $('#continuePath').hidden = false;
     quiz.disabled = true;
     checkAnswer.textContent = 'Noch einmal üben';
   }
 };
+
+// A station earns one star, even if it is replayed.
+const stars = new Set();
+const stations = ['Im Lager','Am Bildschirm','Im Projekt'];
+function playStation(index) {
+  if (index === 0) drawLesson();
+  if (index === 1) {
+    if (location.hash === '#lernen') route();
+    else location.hash = 'lernen';
+    requestAnimationFrame(() => {
+      $('.quiz').scrollIntoView({block:'center'});
+      (quiz.disabled ? checkAnswer : quiz.querySelector('input')).focus({preventScroll:true});
+    });
+  }
+  if (index === 2) $('#tryCourse').click();
+}
+function updatePath() {
+  const count = stars.size;
+  const done = count === stations.length;
+  $('#score').textContent = count + '/3';
+  $('#starsText').textContent = done ? 'Alle drei Sterne gesammelt!' : count + ' von 3 Sternen';
+  $('.path-status progress').value = count;
+  $('#trailSummary').textContent = done
+    ? 'Geschafft! Du hast den Lernpfad abgeschlossen. Du kannst jede Station erneut spielen.'
+    : 'Starte, wo du möchtest. Für jede gelöste Station erhältst du einen Stern.';
+  $('#startPath').innerHTML = done ? icon('prize') + 'Ergebnis ansehen'
+    : icon('play') + (count ? 'Weiterspielen' : 'Demo spielen');
+  document.querySelectorAll('.levels button').forEach((el, i) => {
+    const earned = stars.has(i);
+    el.classList.toggle('earned', earned);
+    el.setAttribute('aria-label', stations[i] + (earned ? ', Stern erhalten' : ', spielen'));
+    el.lastElementChild.outerHTML = icon(earned ? 'star' : 'arrow');
+    const stage = document.querySelectorAll('.stage')[i];
+    stage.classList.toggle('earned', earned);
+    stage.innerHTML = earned ? icon('star') + 'Gelöst' : 'Station ' + (i + 1);
+  });
+}
+function earnStar(index) {
+  stars.add(index);
+  updatePath();
+}
+function continuePath() {
+  const next = stations.findIndex((_, i) => !stars.has(i));
+  if (next >= 0) playStation(next);
+  else if (location.hash === '#lernpfad') route();
+  else location.hash = 'lernpfad';
+}
+$('#startPath').onclick = continuePath;
+for (const el of document.querySelectorAll('[data-station]')) {
+  el.onclick = () => playStation(Number(el.dataset.station));
+}
+$('#continuePath').onclick = continuePath;
+updatePath();
 
 // The training and its record are fictional and last only until reload.
 const training = {
@@ -245,7 +303,7 @@ const training = {
     title: 'Arbeitsschutz im Lager', again: 'Demo wiederholen', next: 'Weiter', ready: 'Demo abschließen',
     caption: 'KI-generiertes Bild', prompt: 'Frage',
     picture: 'Ein Karton steht zwischen den gelben Markierungen eines Gehwegs.',
-    label: 'Demo als Ben Kaya', finish: 'Unterweisung geschafft!',
+    label: 'Demo als Ben Kaya', finish: 'Stern für die Unterweisung verdient!', path: 'Zum Lernpfad',
     summary: 'Ben Kaya ist jetzt in der Teamübersicht als erledigt markiert. Nur noch ein Nachweis fehlt.',
     note: 'Das ist eine Vorschau und kein gültiger Schulungsnachweis.',
     team: 'Teamübersicht ansehen',
@@ -270,7 +328,7 @@ const training = {
     title: 'Warehouse safety', again: 'Repeat demo', next: 'Continue', ready: 'Complete demo',
     caption: 'AI-generated image', prompt: 'Question',
     picture: 'A box stands between the yellow lines of a pedestrian walkway.',
-    label: 'Demo as Ben Kaya', finish: 'Training complete!',
+    label: 'Demo as Ben Kaya', finish: 'Training complete! You earned a star.', path: 'Learning path',
     summary: 'Ben Kaya is now marked as done in the team overview. Only one record is still missing.',
     note: 'This example is not valid proof of training.',
     team: 'View team overview',
@@ -323,6 +381,7 @@ function drawLesson() {
     <p>${copy.summary}</p>
     <p>${copy.note}</p>
     <a class="btn primary" href="#unterweisungen">${copy.team} ${icon('arrow')}</a>
+    <a class="more" href="#lernpfad">${copy.path} ${icon('arrow')}</a>
     <button class="more" id="repeatLesson">${icon('reset')} ${copy.again}</button>
   `;
   show(`<div class="lesson" lang="${language}">
@@ -383,12 +442,11 @@ function setCompleted(done) {
     : originalIntro;
   $('#unterweisungen [data-lesson]').innerHTML = done
     ? icon('award') + 'Ergebnis ansehen' : icon('play') + 'Als Ben starten';
-  $('.hero [data-lesson]').innerHTML = done
-    ? icon('award') + 'Demo-Ergebnis' : icon('play') + 'Demo starten';
-  $('.phone-action').innerHTML = done
-    ? icon('tick') + 'Erledigt' : 'Los geht’s ' + icon('arrow');
-  $('.phone').setAttribute('aria-label', done
-    ? 'Demo-Ergebnis ansehen' : 'Unterweisungsdemo starten – Arbeitsschutz im Lager');
+  if (done) earnStar(0);
+  else {
+    stars.delete(0);
+    updatePath();
+  }
   $('.proof').hidden = !done;
   if (done) {
     const record = [
@@ -429,7 +487,8 @@ $('#tryCourse').onclick = () => {
       <button class="answer" data-role="admin">Admin · Alle Rechte</button>
     </fieldset>
     <p role="status" id="courseFeedback"></p>
-    <button class="btn primary" id="backToCourse" hidden>Zum Kursinhalt ${icon('arrow')}</button>`);
+    <button class="btn primary" id="backToCourse" hidden>Zum Kursinhalt ${icon('arrow')}</button>
+    <a class="more" id="coursePath" href="#lernpfad" hidden>Zum Lernpfad ${icon('arrow')}</a>`);
   const feedback = {
     guest: 'Als Gast kann Emma nur mitlesen. Wähle eine Rolle, mit der sie auch Aufgaben anlegen kann.',
     member: 'Genau! Als Mitglied kann Emma Aufgaben bearbeiten. Die Verwaltung bleibt bei dir.',
@@ -439,7 +498,13 @@ $('#tryCourse').onclick = () => {
   for (const option of roles) option.onclick = () => {
     for (const other of roles) other.setAttribute('aria-pressed',String(other === option));
     $('#courseFeedback').textContent = feedback[option.dataset.role];
-    $('#backToCourse').hidden = option.dataset.role !== 'member';
+    const correct = option.dataset.role === 'member';
+    $('#backToCourse').hidden = !correct;
+    $('#coursePath').hidden = !correct;
+    if (correct) {
+      earnStar(2);
+      $('#courseFeedback').textContent += ' Stern für die Kundenakademie verdient!';
+    }
     $('#courseFeedback').scrollIntoView({block:'nearest'});
   };
   $('#backToCourse').onclick = () => {
@@ -449,8 +514,9 @@ $('#tryCourse').onclick = () => {
   };
 };
 
-const sections = ['start','unterweisungen','lernen','kundenakademie','bildung','rechner','faq'];
+const sections = ['start','individuell','lernpfad','unterweisungen','lernen','kundenakademie','bildung','rechner','faq'];
 function active(id) {
+  if (['unterweisungen','lernen','kundenakademie'].includes(id)) id = 'lernpfad';
   for (const link of nav.children) {
     if (link.hash === '#' + id) link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
@@ -461,7 +527,7 @@ function route() {
   const catalog = id === 'module';
   $('#catalog').hidden = !catalog;
   $('#home').hidden = catalog;
-  document.title = catalog ? 'Modulübersicht – Moduvate' : 'Moduvate – Unterweisungen, Lernen und Kundenakademie';
+  document.title = catalog ? 'Modulübersicht – Moduvate' : 'Moduvate – Spielerisch lernen und eigene Lernwelten gestalten';
   active(id);
   const target = sections.includes(id) ? $('#' + id) : $('#main');
   if (location.hash) {
@@ -483,4 +549,5 @@ document.addEventListener('click', e => {
 });
 render();
 initCalculator();
+initPlanner();
 route();

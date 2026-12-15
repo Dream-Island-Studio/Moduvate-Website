@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Moduvate – Unterweisungen, Lernen und Kundenakademie</title>
-  <meta name="description" content="Plane Pflichtunterweisungen, gestalte Lernpfade für dein Team und entdecke die Moduvate Kundenakademie für Produktkurse.">
-  <meta property="og:title" content="Moduvate – Unterweisungen, Lernen und Kundenakademie">
-  <meta property="og:description" content="Teste eine mobile Unterweisung, prüfe die offenen Nachweise und entdecke die Kundenakademie.">
-  <meta property="og:image" content="assets/mobil.webp">
+  <title>Moduvate – Spielerisch lernen und eigene Lernwelten gestalten</title>
+  <meta name="description" content="Probiere den Lernpfad aus und plane deine eigene Lernplattform mit individueller Gestaltung, Produktkursen und Anbindungen.">
+  <meta property="og:title" content="Moduvate – Spielerisch lernen und eigene Lernwelten gestalten">
+  <meta property="og:description" content="Spiele drei kurze Übungen und plane deine eigene Lernplattform mit Logo, Kursen und Anbindungen.">
+  <meta property="og:image" content="assets/lernpfad.webp">
   <meta property="og:locale" content="de_DE">
   <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
@@ -19,9 +19,8 @@
     <div class="wrap head">
       <a href="#start" class="brand"><img src="assets/moduvate.svg" width="188" height="40" alt="Moduvate – Startseite"></a>
       <nav id="nav" aria-label="Hauptnavigation">
-        <a href="#unterweisungen">Unterweisungen</a>
-        <a href="#lernen">Lernen</a>
-        <a href="#kundenakademie">Kundenakademie</a>
+        <a href="#individuell">Individuelle Lösungen</a>
+        <a href="#lernpfad">Lernpfad</a>
         <a href="#bildung">Bildung</a>
         <a href="#rechner">Sparrechner</a>
         <a href="#module">Module</a>
@@ -35,51 +34,141 @@
       <section id="start" class="hero">
         <div class="wrap grid">
           <div class="pitch">
-            <div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#learn"></use></svg> Modulare Lernplattform</div>
-            <h1>Einfach unterweisen.<br><span>Überall lernen.</span></h1>
-            <p>Dein Team absolviert Unterweisungen am Smartphone. Du behältst Fristen und Nachweise im Blick und stellst deinen Kunden Produktkurse in der eigenen Akademie bereit.</p>
+            <div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#spark"></use></svg> Moduvate Lernplattform</div>
+            <h1>Spielerisch lernen.<br><span>Auf deine Art.</span></h1>
+            <p>Verwandle Unterweisungen und Produktkurse in kurze Quizrunden. Wir gestalten deine Lernplattform mit eigenen Inhalten, deinem Design und passenden Schnittstellen.</p>
             <div class="actions">
-              <button class="btn primary" data-lesson><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play"></use></svg> Demo starten</button>
-              <a class="btn outline" href="#rechner"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#calc"></use></svg> Ersparnis berechnen</a>
+              <button type="button" class="btn primary" id="startPath"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play"></use></svg> Demo spielen</button>
+              <a class="btn outline" href="#individuell">Individuelle Lösung <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"></use></svg></a>
             </div>
-            <div class="facts"><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#time"></use></svg> 1 Minute</span><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#globe"></use></svg> DE / EN</span><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#tick"></use></svg> Ohne Anmeldung</span></div>
+            <div class="facts"><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#flag"></use></svg> 3 Stationen</span><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#tick"></use></svg> Ohne Anmeldung</span></div>
           </div>
           <figure class="scene">
-            <img class="portrait" src="assets/mobil.webp" width="1254" height="1254" fetchpriority="high" alt="Ein Mitarbeiter im Lager bearbeitet eine kurze Unterweisung am Smartphone.">
-            <button type="button" class="phone" data-lesson aria-label="Unterweisungsdemo starten – Arbeitsschutz im Lager">
-              <span class="phone-head"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#shield"></use></svg> Arbeitsschutz</span>
-              <img src="assets/lager.webp" width="1536" height="1024" alt="">
-              <span class="phone-copy">
-                <strong>Wege im Lager</strong>
-                <span>Was fällt dir auf dem Bild auf?</span>
-                <span class="phone-action">Los geht’s <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"></use></svg></span>
-              </span>
-            </button>
-            <figcaption>KI-generierte Bilder</figcaption>
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#route"></use></svg>
+            <div class="phone" role="group" aria-label="Dein interaktiver Lernpfad">
+              <div class="phone-head"><strong>Mein Lernpfad</strong><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#star"></use></svg> <b id="score">0/3</b></span></div>
+              <img src="assets/lernpfad.webp" width="1774" height="887" fetchpriority="high" alt="Drei goldene Sterne auf dem Weg zum Gipfel.">
+              <div class="levels">
+                <button data-station="0"><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#shield"></use></svg></span>Im Lager <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"></use></svg></button>
+                <button data-station="1"><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#learn"></use></svg></span>Am Bildschirm <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"></use></svg></button>
+                <button data-station="2"><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#team"></use></svg></span>Im Projekt <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"></use></svg></button>
+              </div>
+            </div>
+            <img class="mascot" src="assets/pinguin.webp" width="1254" height="1254" fetchpriority="high" alt="Ein Pinguin mit Bauhelm winkt neben dem Lernpfad.">
+            <figcaption>KI-generierte Illustrationen</figcaption>
           </figure>
         </div>
       </section>
-      <section class="wrap section grid pathways" aria-label="Die drei Schwerpunkte">
-        <a href="#unterweisungen" class="card">
-          <span class="row"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#unterweisungen"></use></svg> <span class="status">Coming soon</span></span>
-          <h2>Unterweisungen</h2>
-          <p>Weise Pflichtinhalte zu und sieh auf einen Blick, welche Nachweise noch fehlen.</p>
-          <span class="more">Teamübersicht ansehen <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"></use></svg></span>
-        </a>
-        <a href="#lernen" class="card">
-          <span class="row"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#lernen"></use></svg> <span class="status">Coming soon</span></span>
-          <h2>Lernen</h2>
-          <p>Verbinde kurze Lektionen, Übungen und Wissenstests zu einem Lernpfad.</p>
-          <span class="more">Lernfrage ausprobieren <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"></use></svg></span>
-        </a>
-        <a href="#kundenakademie" class="card">
-          <span class="row"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#kundenakademie"></use></svg> <span class="status">Coming soon</span></span>
-          <h2>Kundenakademie</h2>
-          <p>Zeige deinen Kunden im eigenen Portal, wie sie dein Produkt im Alltag nutzen.</p>
-          <span class="more">Beispielkurs entdecken <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"></use></svg></span>
-        </a>
+      <section id="individuell" class="wrap section grid tailor">
+        <div class="intro">
+          <div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#puzzle"></use></svg> Individuelle Lösungen</div>
+          <h2>Deine Marke. Deine Lernwelt.</h2>
+          <p>Wie soll deine Lernplattform aussehen? Wähle eine Vorlage, gestalte deinen eigenen Kurs und lege fest, welche Systeme du anbinden möchtest.</p>
+          <div class="fields">
+            <label>Name der Akademie<input id="academyName" type="text" maxlength="42" placeholder="Deine Akademie"></label>
+            <label>Einsatzbereich<select id="useCase">
+              <option value="safety">Unterweisungen</option>
+              <option value="onboarding">Einarbeitung</option>
+              <option value="academy">Kundenakademie</option>
+              <option value="education">Schule &amp; Hochschule</option>
+              <option value="own">Eigene Idee</option>
+            </select></label>
+          </div>
+          <div class="brand-tools">
+            <fieldset>
+              <legend>Akzentfarbe</legend>
+              <div class="swatches">
+                <label><input type="radio" name="accent" value="Blau" checked aria-label="Blau"><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#check"></use></svg></span></label>
+                <label><input type="radio" name="accent" value="Petrol" aria-label="Petrol"><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#check"></use></svg></span></label>
+                <label><input type="radio" name="accent" value="Dunkelblau" aria-label="Dunkelblau"><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#check"></use></svg></span></label>
+              </div>
+            </fieldset>
+            <div class="logo-tools">
+              <label class="upload"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#upload"></use></svg> Eigenes Logo<input type="file" id="logoUpload" accept="image/png,image/jpeg,image/webp" aria-describedby="logoHint"></label>
+              <button type="button" class="square" id="clearLogo" hidden aria-label="Logo entfernen"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"></use></svg></button>
+            </div>
+          </div>
+          <p id="logoHint" role="status">Das Logo bleibt in deinem Browser.</p>
+          <details id="courseFields">
+            <summary>Lernpfad anpassen <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary>
+            <div class="fields">
+              <label>Zielgruppe<input type="text" maxlength="60"></label>
+              <label>Kurstitel<input type="text" maxlength="70"></label>
+              <label>Station 1<input type="text" maxlength="90"></label>
+              <label>Station 2<input type="text" maxlength="90"></label>
+              <label>Station 3<input type="text" maxlength="90"></label>
+            </div>
+          </details>
+          <details id="requirements">
+            <summary>Anbindungen und Sonderwünsche <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary>
+            <div class="options">
+              <label><input type="checkbox" value="Firmenanmeldung (SSO)">Firmenanmeldung (SSO)</label>
+              <label><input type="checkbox" value="Anbindung an das Personalsystem">Personalsystem</label>
+              <label><input type="checkbox" value="Anbindung an ein bestehendes LMS">Bestehendes Lernsystem</label>
+              <label><input type="checkbox" value="Eigener Server oder Intranet">Eigener Server</label>
+              <label><input type="checkbox" value="Mehrsprachige Inhalte">Mehrere Sprachen</label>
+              <label><input type="checkbox" value="Individuelle Kursproduktion">Eigene Kursproduktion</label>
+            </div>
+            <label>Was brauchst du zusätzlich?<textarea id="notes" rows="3" maxlength="1000" placeholder="Zum Beispiel eine praktische Abnahme nach jeder Unterweisung"></textarea></label>
+          </details>
+        </div>
+        <div class="concept">
+          <div class="preview">
+            <div class="row academy-brand">
+              <span id="brandMark"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#layers"></use></svg></span>
+              <img id="localLogo" alt="Dein Logo" hidden>
+              <strong id="previewName">Deine Akademie</strong>
+              <span class="tag">Vorschau</span>
+            </div>
+            <div class="mock-banner">
+              <div><span id="audience"></span><h2 id="sampleTitle"></h2></div>
+              <figure><img id="previewPhoto" src="assets/mobil.webp" alt="" width="1254" height="1254"><figcaption>KI-Bild</figcaption></figure>
+            </div>
+            <div class="plan-list" id="samplePlan"></div>
+          </div>
+          <div class="brief">
+            <p>Lade deinen Entwurf für die Projektplanung herunter. Es wird keine Anfrage versendet. Die Umsetzung prüfen wir individuell.</p>
+            <a class="btn primary" id="briefFile" download="Moduvate-Projektbriefing.txt"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#downfile"></use></svg> Briefing herunterladen</a>
+          </div>
+        </div>
       </section>
-      <section id="unterweisungen" class="section tinted">
+      <section id="lernpfad" class="tinted">
+        <div class="wrap section">
+          <div class="row trail-title">
+            <div><div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#flag"></use></svg> Interaktive Vorschau</div>
+              <h2>Drei Stationen, drei Sterne</h2></div>
+            <div class="path-status" role="status">
+              <span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#star"></use></svg> <strong id="starsText">0 von 3 Sternen</strong></span>
+              <progress max="3" value="0" aria-label="Sterne im Lernpfad"></progress>
+            </div>
+          </div>
+          <p id="trailSummary">Starte, wo du möchtest. Für jede gelöste Station erhältst du einen Stern.</p>
+          <div class="grid pathways">
+            <article class="card">
+              <div class="row"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#unterweisungen"></use></svg> <span class="stage">Station 1</span></div>
+              <h2>Unterweisungen</h2>
+              <p>Finde heraus, was auf einem Foto aus dem Lager den Gehweg versperrt.</p>
+              <button class="more" data-station="0">Bildquiz starten <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"></use></svg></button>
+              <a href="#unterweisungen">Zur Teamübersicht</a>
+            </article>
+            <article class="card">
+              <div class="row"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#lernen"></use></svg> <span class="stage">Station 2</span></div>
+              <h2>Lernen</h2>
+              <p>Richte deinen Arbeitsplatz so ein, dass dein Bildschirm nicht spiegelt.</p>
+              <button class="more" data-station="1">Lernfrage lösen <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"></use></svg></button>
+              <a href="#lernen">Zum Lernmanagement</a>
+            </article>
+            <article class="card">
+              <div class="row"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#kundenakademie"></use></svg> <span class="stage">Station 3</span></div>
+              <h2>Kundenakademie</h2>
+              <p>Hilf Emma beim Einstieg in eine Projektsoftware und gib ihr die passende Rolle.</p>
+              <button class="more" data-station="2">Aufgabe starten <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"></use></svg></button>
+              <a href="#kundenakademie">Zur Kundenakademie</a>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="unterweisungen" class="section">
         <div class="wrap grid feature">
           <div class="copy">
             <div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#shield"></use></svg> Unterweisungen</div>
@@ -132,6 +221,7 @@
           </fieldset>
           <p role="status" id="feedback"></p>
           <button class="btn primary" id="checkAnswer" disabled>Antwort prüfen</button>
+          <button class="more" id="continuePath" hidden>Zum nächsten Schritt <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"></use></svg></button>
         </div>
       </section>
       <section id="kundenakademie" class="section tinted">
@@ -222,7 +312,8 @@
         <div class="wrap grid">
           <h2>Häufige Fragen</h2>
           <div>
-            <details><summary>Wann kann ich Moduvate nutzen? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>Moduvate ist in Entwicklung. Einen festen Starttermin gibt es noch nicht. Du kannst dir bereits Module merken und mit eigenen Annahmen rechnen.</p></details>
+            <details><summary>Kann ich Moduvate an mein Unternehmen anpassen? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>Geplant sind eigene Markenauftritte, individuelle Lerninhalte und Anbindungen an vorhandene Systeme. Beschreibe auch besondere Abläufe wie Freigaben oder Praxisprüfungen in deinem <a href="#individuell">Projektbriefing</a>. Die Vorschau versendet keine Daten und löst keine Bestellung aus.</p></details>
+            <details><summary>Wann kann ich Moduvate nutzen? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>Moduvate ist in Entwicklung. Einen festen Starttermin gibt es noch nicht. Du kannst bereits die Demo spielen, deine Lernplattform entwerfen und dir Module merken.</p></details>
             <details><summary>Gilt die Demo als Unterweisung? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>Die Demo verwendet fiktive Personen und zeigt nur den Ablauf. Ihr Beispielnachweis ist kein gültiger Schulungsnachweis. Beim Neuladen der Seite wird der Fortschritt zurückgesetzt.</p></details>
             <details><summary>Was kostet Moduvate? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>Die Preise sind noch offen. Im Sparrechner kannst du ausprobieren, bis zu welchem monatlichen Preis sich ein Wechsel für dein Team lohnen würde.</p></details>
             <details><summary>Wo sollen meine Daten liegen? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>Geplant sind Hosting durch Moduvate und der Betrieb auf deinem eigenen Server, auch im Intranet. Welche Variante passt, hängt von deiner IT und deinen Anforderungen ab.</p></details>
@@ -231,7 +322,8 @@
         </div>
       </section>
       <div class="wrap section row finish">
-        <h2>Alle 48 Module entdecken</h2>
+        <h2>Welche Lösung passt zu dir?</h2>
+        <a class="more" href="#individuell">Eigene Lösung planen <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"></use></svg></a>
         <a class="btn primary" href="#module">Module ansehen <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"></use></svg></a>
       </div>
     </div>
@@ -257,6 +349,7 @@
       <a href="#start" class="brand"><img src="assets/moduvate.svg" width="155" height="33" alt="Moduvate – Startseite"></a>
       <span class="status">Coming soon</span>
       <a class="more" href="#faq">FAQ</a>
+      <a class="more" href="#individuell">Individuelle Lösungen</a>
       <button class="more" id="credits">Bildnachweise</button>
     </div>
   </footer>

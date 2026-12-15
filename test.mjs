@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {compare, parseField} from './calculator.js';
 import {groups, modules} from './modules.js';
+import {projectBrief} from './planner.js';
 
 const example = {people:20, tools:3, price:12, budget:28, setup:0, minutes:0};
 test('Beispielkosten in Cent und Zeit in Stunden', () => {
@@ -25,4 +26,15 @@ test('Alle 48 Profile sind eindeutig und einem Bereich zugeordnet', () => {
   assert.equal(modules.length,48);
   assert.equal(new Set(modules.map(item => item.id)).size,48);
   for (const item of modules) assert.ok(groups[item.id[0]] && item.text && item.icon);
+});
+test('Eigener Lernpfad und Anbindungen stehen im lokalen Briefing', () => {
+  const plan = {audience:'Schichtleitung', title:'Schichtstart', lessons:['Plan', 'Rundgang', 'Übergabe']};
+  const text = projectBrief({
+    name:'Team Nord', plan, focus:'Eigene Idee', accent:'Petrol', logo:true,
+    options:['Firmenanmeldung', 'Personalsystem'], notes:'Eigene Freigabe',
+  });
+  for (const value of ['Team Nord', 'Schichtleitung', 'Schichtstart', '3. Übergabe', 'Petrol',
+    'Firmenanmeldung', 'Personalsystem', 'Eigene Freigabe', 'separat bereitzustellen']) {
+    assert.ok(text.includes(value));
+  }
 });

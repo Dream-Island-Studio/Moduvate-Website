@@ -10,7 +10,7 @@ createServer(async (req, res) => {
   const path = new URL(req.url, 'http://localhost').pathname;
   const file = path === '/' ? 'index.html' : path.slice(1);
   try {
-    if (!/^(index\.html|style\.css|(app|modules|calculator)\.js|assets\/[\w-]+\.(svg|webp|woff2|txt))$/.test(file)) throw Error();
+    if (!/^(index\.html|style\.css|(app|modules|calculator|planner)\.js|assets\/[\w-]+\.(svg|webp|woff2|txt))$/.test(file)) throw Error();
     const data = await readFile(new URL(file,import.meta.url));
     res.writeHead(200, {'Content-Type':types[file.split('.').pop()], 'Cache-Control':'no-store'});
     res.end(data);

@@ -3,251 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Moduvate – Unterweisungen, Lernen und Kundenakademie</title>
-  <meta name="description" content="Plane Pflichtunterweisungen, gestalte Lernpfade für dein Team und entdecke die Moduvate Kundenakademie für Produktkurse.">
-  <meta property="og:title" content="Moduvate – Unterweisungen, Lernen und Kundenakademie">
-  <meta property="og:description" content="Entdecke die Module und berechne dein Sparpotenzial.">
-  <meta property="og:image" content="assets/unterweisung.webp">
-  <meta property="og:locale" content="de_DE">
-  <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script type="module" src="app.js"></script>
+  <title>Moduvate</title>
+  <style>
+    body {
+      margin: 0;
+      background: #fff;
+    }
+
+    main {
+      display: grid;
+      min-height: 100vh;
+      min-height: 100dvh;
+      box-sizing: border-box;
+      place-items: center;
+      padding: 24px;
+    }
+
+    img {
+      display: block;
+      width: min(100%, 820px);
+      height: auto;
+    }
+  </style>
 </head>
 <body>
-  <a href="#main" class="skip">Zum Inhalt</a>
-  <header>
-    <div class="wrap head">
-      <a href="#start" class="brand"><img src="assets/moduvate.svg" width="188" height="40" alt="Moduvate – Startseite"></a>
-      <nav id="nav" aria-label="Hauptnavigation">
-        <a href="#unterweisungen">Unterweisungen</a>
-        <a href="#lernen">Lernen</a>
-        <a href="#kundenakademie">Kundenakademie</a>
-        <a href="#bildung">Bildung</a>
-        <a href="#rechner">Sparrechner</a>
-        <a href="#module">Module</a>
-      </nav>
-      <button class="btn outline login" id="login">Anmelden <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#login"></use></svg></button>
-      <button class="square menu" aria-controls="nav" aria-expanded="false" aria-label="Menü öffnen"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu"></use></svg></button>
-    </div>
-  </header>
-  <main id="main" tabindex="-1">
-    <div id="home">
-      <section id="start" class="hero">
-        <div class="wrap grid">
-          <div class="pitch">
-            <div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#learn"></use></svg> Die modulare Lernplattform</div>
-            <h1>Teams unterweisen.<br><span>Kunden schulen.</span></h1>
-            <p>Mit Moduvate behältst du Pflichtunterweisungen im Blick, erstellst Lernpfade für dein Team und bietest Produktkurse in deiner eigenen Kundenakademie an.</p>
-            <div class="actions">
-              <a class="btn primary" href="#module">Module ansehen <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"></use></svg></a>
-              <a class="btn outline" href="#rechner"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#calc"></use></svg> Ersparnis berechnen</a>
-            </div>
-          </div>
-          <figure class="scene">
-            <img src="assets/unterweisung.webp" width="1536" height="1024" fetchpriority="high" alt="Eine Ausbilderin und ein Mitarbeiter gehen in einer Werkhalle gemeinsam eine Unterweisung am Tablet durch.">
-            <a class="sample" href="#unterweisungen" aria-label="Beispiel zur Arbeitsschutzunterweisung ansehen">
-              <span class="tile"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#shield"></use></svg></span>
-              <span><strong>Arbeitsschutz</strong><span>6 von 8 abgeschlossen</span></span>
-              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"></use></svg>
-              <progress max="8" value="6" aria-label="75 Prozent abgeschlossen"></progress>
-            </a>
-            <figcaption>KI-generiertes Bild</figcaption>
-          </figure>
-        </div>
-      </section>
-      <section class="wrap section grid pathways" aria-label="Die drei Schwerpunkte">
-        <a href="#unterweisungen" class="card">
-          <span class="row"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#unterweisungen"></use></svg> <span class="status">Coming soon</span></span>
-          <h2>Unterweisungen</h2>
-          <p>Weise Pflichtinhalte zu und sieh auf einen Blick, welche Nachweise noch fehlen.</p>
-          <span class="more">Nachweise ansehen <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"></use></svg></span>
-        </a>
-        <a href="#lernen" class="card">
-          <span class="row"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#lernen"></use></svg> <span class="status">Coming soon</span></span>
-          <h2>Lernen</h2>
-          <p>Verbinde kurze Lektionen, Übungen und Wissenstests zu einem Lernpfad.</p>
-          <span class="more">Lernfrage ausprobieren <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"></use></svg></span>
-        </a>
-        <a href="#kundenakademie" class="card">
-          <span class="row"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#kundenakademie"></use></svg> <span class="status">Coming soon</span></span>
-          <h2>Kundenakademie</h2>
-          <p>Zeige deinen Kunden im eigenen Portal, wie sie dein Produkt im Alltag nutzen.</p>
-          <span class="more">Beispielkurs entdecken <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"></use></svg></span>
-        </a>
-      </section>
-      <section id="unterweisungen" class="section tinted">
-        <div class="wrap grid feature">
-          <div class="copy">
-            <div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#shield"></use></svg> Unterweisungen</div>
-            <h2>Wer braucht noch eine Unterweisung?</h2>
-            <p>Lege fest, welche Teams eine Unterweisung brauchen und bis wann sie fällig ist. Im Beispiel fehlen im Lager noch zwei Nachweise.</p>
-            <ol>
-              <li><strong>Inhalte zuweisen</strong><p>Wähle die passende Unterweisung für den Arbeitsplatz.</p></li>
-              <li><strong>Fristen verfolgen</strong><p>Erinnere gezielt die Personen, deren Nachweis noch fehlt.</p></li>
-              <li><strong>Abschluss dokumentieren</strong><p>Halte auch praktische Abnahmen mit Unterschrift fest.</p></li>
-            </ol>
-            <button class="more" data-id="A02">Modul Unterweisungen <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"></use></svg></button>
-          </div>
-          <div class="panel">
-            <div class="row"><strong>Arbeitsschutz im Lager</strong><span class="tag">Beispiel</span></div>
-            <div class="row completion"><span>6 von 8 abgeschlossen</span><strong>75 %</strong></div>
-            <progress max="8" value="6" aria-label="Abgeschlossene Unterweisungen"></progress>
-            <div class="filters" role="group" aria-label="Nachweise filtern">
-              <button aria-pressed="true" data-filter="all">Alle (8)</button>
-              <button aria-pressed="false" data-filter="open">Offen (2)</button>
-            </div>
-            <div id="records" aria-live="polite"></div>
-          </div>
-        </div>
-      </section>
-      <section id="lernen" class="section wrap grid feature">
-        <div class="copy">
-          <div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#learn"></use></svg> Lernen</div>
-          <h2>Vom ersten Kurstag bis zur Praxis</h2>
-          <p>Beginne mit einer kurzen Lektion, lass dein Team das Gelernte anwenden und stelle eine Frage zum Abschluss. So erkennen Lernende direkt, was sie schon verstanden haben.</p>
-          <p>Probiere es mit einer Frage aus dem Beispielkurs „Ergonomie am Arbeitsplatz“ aus.</p>
-          <button class="more" data-id="A01">Modul Lernmanagement <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"></use></svg></button>
-        </div>
-        <div class="panel quiz">
-          <div class="row"><strong>Ergonomie am Arbeitsplatz</strong><span class="tag">Beispiel</span></div>
-          <fieldset>
-            <legend>Wie stellst du deinen Bildschirm auf, um Spiegelungen zu vermeiden?</legend>
-            <label><input type="radio" name="answer" value="front">Mit dem Fenster direkt vor mir</label>
-            <label><input type="radio" name="answer" value="side">Mit dem Fenster seitlich von mir</label>
-            <label><input type="radio" name="answer" value="back">Mit dem Fenster direkt hinter mir</label>
-          </fieldset>
-          <p role="status" id="feedback"></p>
-          <button class="btn primary" id="checkAnswer" disabled>Antwort prüfen</button>
-        </div>
-      </section>
-      <section id="kundenakademie" class="section tinted">
-        <div class="wrap grid feature">
-          <div class="copy">
-            <div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#school"></use></svg> Kundenakademie</div>
-            <h2>Dein Produkt erklärt sich Schritt für Schritt</h2>
-            <p>Mit deiner Kundenakademie begleitest du neue Kunden vom ersten Login bis zur selbstständigen Nutzung. Jeder Kunde sieht die Kurse und Downloads, die du für ihn freigibst.</p>
-            <p>Plane kostenlose Einstiegskurse, verkaufe vertiefende Schulungen und mache Zertifikate für deine Kunden überprüfbar.</p>
-            <button class="more" data-id="F01">Modul Kundenakademie <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"></use></svg></button>
-          </div>
-          <div class="panel course">
-            <figure>
-              <img loading="lazy" src="assets/akademie.webp" width="1672" height="941" alt="Ein Kursleiter erklärt vor Kamera und Mikrofon die ersten Schritte in einer Software.">
-              <figcaption>KI-generiertes Bild</figcaption>
-            </figure>
-            <div class="row"><strong>Dein erstes Projekt</strong><span class="tag">Beispielkurs</span></div>
-            <details>
-              <summary>Kursinhalt anzeigen <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#down"></use></svg></summary>
-              <ol>
-                <li><strong>Arbeitsbereich einrichten</strong><p>Lege ein Projekt an und gib ihm einen Namen.</p></li>
-                <li><strong>Team einladen</strong><p>Lege fest, wer Aufgaben anlegen und bearbeiten darf.</p></li>
-                <li><strong>Erste Aufgabe verteilen</strong><p>Wähle eine zuständige Person und ein Fälligkeitsdatum.</p></li>
-              </ol>
-            </details>
-          </div>
-        </div>
-      </section>
-      <section id="bildung" class="wrap section grid">
-        <div>
-          <div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#school"></use></svg> Bildung</div>
-          <h2>Schulen und Hochschulen</h2>
-        </div>
-        <div>
-          <p>Schulen können Klassen, Stundenpläne und Vertretungen organisieren. Für Hochschulen sind Studiengänge, Prüfungsanmeldungen und Leistungspunkte vorgesehen.</p>
-          <div class="actions">
-            <button class="more" data-id="C01">Schulen <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"></use></svg></button>
-            <button class="more" data-id="C03">Hochschulen <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"></use></svg></button>
-          </div>
-        </div>
-      </section>
-      <section class="section tinted" id="rechner">
-        <div class="wrap">
-          <div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#calc"></use></svg> Sparrechner</div>
-          <h2>Wie viel könntest du sparen?</h2>
-          <p>Was kosten deine bisherigen Lösungen für Unterweisungen, Lernen und Kundenkurse? Vergleiche sie mit deinem Budget für Moduvate. Alle Vorgaben sind frei gewählte Beispielwerte.</p>
-          <div class="grid comparison">
-            <form id="costs" novalidate>
-              <div class="fields">
-                <label>Teamgröße <input inputmode="numeric" name="people" value="20" aria-describedby="people-error" required><span id="people-error"></span></label>
-                <label>Anzahl der bisherigen Tools <input inputmode="numeric" name="tools" value="3" aria-describedby="tools-error" required><span id="tools-error"></span></label>
-                <label>Ø Preis pro Tool und Person im Monat (€)<input inputmode="decimal" name="price" value="12" aria-describedby="price-error" required><span id="price-error"></span></label>
-                <label>Moduvate pro Person im Monat (€)<input inputmode="decimal" name="budget" value="28" aria-describedby="budget-error" required><span id="budget-error"></span></label>
-              </div>
-              <details id="extras">
-                <summary>Umstellung und Zeitersparnis <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#down"></use></svg></summary>
-                <div class="fields">
-                  <label>Einmalige Umstellungskosten (€)<input inputmode="decimal" name="setup" value="0" aria-describedby="setup-error" required><span id="setup-error"></span></label>
-                  <label>Gesparte Minuten pro Person und Woche<input inputmode="decimal" name="minutes" value="0" aria-describedby="minutes-error" required><span id="minutes-error"></span></label>
-                </div>
-              </details>
-              <button type="reset" class="more"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#reset"></use></svg> Beispielwerte laden</button>
-            </form>
-            <div class="result" role="status" aria-atomic="true">
-              <div id="resultData">
-                <strong id="verdict"></strong>
-                <div id="yearly" class="number"></div>
-                <p id="monthly"></p>
-                <div class="row"><span>Bisher pro Monat</span><strong id="old"></strong></div>
-                <div class="track"><div id="oldBar"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#bar"></use></svg></div></div>
-                <div class="row"><span>Mit Moduvate pro Monat</span><strong id="planned"></strong></div>
-                <div class="track"><div id="newBar"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#bar"></use></svg></div></div>
-                <p id="hours" hidden></p>
-              </div>
-              <p id="invalid" hidden>Prüfe die markierten Eingaben, um dein Ergebnis zu sehen.</p>
-            </div>
-          </div>
-          <details class="formula">
-            <summary>Wie wird das berechnet? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#down"></use></svg></summary>
-            <p>Monatskosten bisher = Teamgröße × Anzahl der Tools × Durchschnittspreis. Für Moduvate zählt die Teamgröße mal deinen angenommenen Preis für alle gewählten Module zusammen.</p>
-            <p>Für das erste Jahr ziehen wir von zwölf Monatsdifferenzen die einmaligen Umstellungskosten ab. Gesparte Zeit rechnen wir separat mit 52 Wochen pro Jahr. Wir rechnen sie nicht in Geld um.</p>
-            <p>Das Ergebnis ist eine Schätzung. Die tatsächlichen Preise stehen noch nicht fest. Nutze durchgehend Netto- oder Bruttopreise und berücksichtige nur Lizenzen, die tatsächlich wegfallen.</p>
-          </details>
-        </div>
-      </section>
-      <section id="faq" class="section">
-        <div class="wrap grid">
-          <h2>Häufige Fragen</h2>
-          <div>
-            <details><summary>Wann kann ich Moduvate nutzen? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>Moduvate ist in Entwicklung. Einen festen Starttermin gibt es noch nicht. Du kannst dir bereits Module merken und mit eigenen Annahmen rechnen.</p></details>
-            <details><summary>Was kostet Moduvate? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>Die Preise sind noch offen. Im Sparrechner kannst du ausprobieren, bis zu welchem monatlichen Preis sich ein Wechsel für dein Team lohnen würde.</p></details>
-            <details><summary>Wo sollen meine Daten liegen? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>Geplant sind Hosting durch Moduvate und der Betrieb auf deinem eigenen Server, auch im Intranet. Welche Variante passt, hängt von deiner IT und deinen Anforderungen ab.</p></details>
-            <details><summary>Wird meine Auswahl gespeichert? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>Deine Merkliste und deine eigenen Modulideen bleiben in diesem Browser, sofern lokaler Speicher verfügbar ist. Rechenwerte bleiben nur bis zum Neuladen der Seite erhalten. Diese Vorschau nutzt keine externen Analysedienste.</p></details>
-          </div>
-        </div>
-      </section>
-      <div class="wrap section row finish">
-        <h2>Alle 48 Module entdecken</h2>
-        <a class="btn primary" href="#module">Module ansehen <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"></use></svg></a>
-      </div>
-    </div>
-    <section class="wrap section" hidden id="catalog">
-      <div class="row heading">
-        <h1>Modulübersicht</h1>
-        <button id="create" class="btn primary"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg> Neues Modul</button>
-      </div>
-      <p>Beginne mit Unterweisungen, Lernmanagement und Kundenakademie. Merke dir die Module, die du brauchst. Eigene Modulideen kannst du hier als Entwurf ergänzen.</p>
-      <div class="toolbar">
-        <label>Module suchen<input type="search" id="query" placeholder="z. B. Kurse, Fristen oder Zertifikate"></label>
-        <label>Bereich<select id="group"><option value="">Alle Bereiche</option></select></label>
-        <button id="bookmarks" class="btn outline" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#saved"></use></svg> <span>Merkliste</span></button>
-      </div>
-      <div role="status" id="count"></div>
-      <div class="cards grid" id="results"></div>
-      <div id="empty" hidden><p>Hier gibt es noch keine passenden Module.</p><button class="more" id="clear">Alle Module zeigen <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"></use></svg></button></div>
-      <a class="btn primary" href="#rechner"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#calc"></use></svg> Ersparnis berechnen</a>
-    </section>
+  <main>
+    <img src="./assets/moduvate.svg" alt="Moduvate" width="820" height="174">
   </main>
-  <footer>
-    <div class="wrap row">
-      <a href="#start" class="brand"><img src="assets/moduvate.svg" width="155" height="33" alt="Moduvate – Startseite"></a>
-      <span class="status">Coming soon</span>
-      <a class="more" href="#faq">FAQ</a>
-      <button class="more" id="credits">Bildnachweise</button>
-    </div>
-  </footer>
-  <dialog aria-labelledby="title">
-    <button class="square dismiss" aria-label="Schließen"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"></use></svg></button>
-    <div id="dialogBody"></div>
-  </dialog>
-  <div id="toast" role="status"></div>
 </body>
 </html>

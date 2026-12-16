@@ -3,32 +3,130 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Moduvate</title>
-  <style>
-    body {
-      margin: 0;
-      background: #fff;
-    }
-
-    main {
-      display: grid;
-      min-height: 100vh;
-      min-height: 100dvh;
-      box-sizing: border-box;
-      place-items: center;
-      padding: 24px;
-    }
-
-    img {
-      display: block;
-      width: min(100%, 820px);
-      height: auto;
-    }
-  </style>
+  <meta name="description" content="Moduvate entwickelt eine Lernplattform für Teams. Entdecke den ersten Lernpilot mit Kurseditor, Lernpfaden und Lernkontrollen.">
+  <title>Moduvate — Lernplattform für Teams</title>
+  <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <main>
-    <img src="./assets/moduvate.svg" alt="Moduvate" width="820" height="174">
+  <a class="skip" href="#inhalt">Zum Inhalt</a>
+  <header class="site-header" id="start">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#start" aria-label="Moduvate Startseite">
+        <img src="./assets/moduvate.svg" alt="Moduvate" width="168" height="36">
+      </a>
+      <nav aria-label="Hauptnavigation">
+        <a href="#funktionen">Funktionen</a>
+        <a href="#beispiel">Lernpfad-Beispiel</a>
+        <a href="#ausblick">Ausblick</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <section class="hero" aria-labelledby="titel">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Lernplattform für Teams</p>
+          <h1 id="titel">Aus Wissen werden <span>Lernpfade.</span></h1>
+          <p class="intro">Kurse erstellen, zu geführten Lernpfaden verbinden und mit deinem Team teilen. Im ersten Moduvate-Lernpilot steht genau dieser Ablauf im Mittelpunkt.</p>
+          <div class="actions">
+            <a class="button primary" href="#beispiel">Lernpfad ansehen <span aria-hidden="true">→</span></a>
+            <a class="button secondary" href="#funktionen">Funktionen entdecken</a>
+          </div>
+        </div>
+
+        <figure class="product">
+          <div class="product-bar">
+            <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <figcaption>Beispielansicht · Lernbereich</figcaption>
+          </div>
+          <img class="product-photo" src="./assets/unterweisung.webp" alt="Zwei Mitarbeitende sehen gemeinsam auf ein Tablet in einer Werkhalle" width="1200" height="500" fetchpriority="high">
+          <div class="product-content">
+            <div class="product-heading">
+              <div>
+                <p class="small-label">Mein Lernpfad</p>
+                <h2>Start im Team</h2>
+              </div>
+              <span class="status">In Arbeit</span>
+            </div>
+            <div class="progress-label"><span>Fortschritt</span><strong>2 von 3 Schritten</strong></div>
+            <progress value="2" max="3" aria-label="Lernfortschritt">2 von 3</progress>
+            <div class="next-step"><span>Als Nächstes</span><strong>Wissenscheck</strong></div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section wrap" id="funktionen" aria-labelledby="funktionen-titel">
+      <div class="section-heading">
+        <p class="eyebrow">Der erste Lernpilot</p>
+        <h2 id="funktionen-titel">Vom ersten Kurs bis zum Abschluss</h2>
+        <p>Drei Arbeitsschritte verbinden Redaktion und Lernen.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <span class="icon"><svg aria-hidden="true"><use href="./assets/icons.svg#file"/></svg></span>
+          <h3>Kurse erstellen</h3>
+          <p>Lektionen mit Text, Medien und Downloads gestalten, in Modulen ordnen und vor der Veröffentlichung in der Vorschau ansehen.</p>
+        </article>
+        <article class="card">
+          <span class="icon"><svg aria-hidden="true"><use href="./assets/icons.svg#layers"/></svg></span>
+          <h3>Lernpfade teilen</h3>
+          <p>Veröffentlichte Kursfassungen verbinden, eine Reihenfolge festlegen und den Lernpfad über einen geschützten Link freigeben.</p>
+        </article>
+        <article class="card">
+          <span class="icon"><svg aria-hidden="true"><use href="./assets/icons.svg#chart"/></svg></span>
+          <h3>Fortschritt festhalten</h3>
+          <p>Am gespeicherten Stand weiterlernen, das Wissen im Quiz prüfen und den eigenen Abschluss im Verlauf wiederfinden.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section example-section" id="beispiel" aria-labelledby="beispiel-titel">
+      <div class="wrap example-grid">
+        <div>
+          <p class="eyebrow">Ein Lernpfad als Beispiel</p>
+          <h2 id="beispiel-titel">Start im Team</h2>
+          <p class="section-copy">Vom Ankommen bis zum Wissenscheck. Öffne einen Schritt und sieh, wie neue Mitarbeitende durch einen beispielhaften Lernpfad geführt werden.</p>
+        </div>
+        <div class="steps">
+          <details open>
+            <summary><span class="step-number">01</span> Ankommen und orientieren</summary>
+            <p>Eine kurze Einführung stellt das Team vor. Eine Checkliste fasst zusammen, was am ersten Tag wichtig ist.</p>
+          </details>
+          <details>
+            <summary><span class="step-number">02</span> Abläufe kennenlernen</summary>
+            <p>Eine Lektion erklärt, wie Übergaben funktionieren und wo Unterlagen zu finden sind. Der Lernstand bleibt für später gespeichert.</p>
+          </details>
+          <details>
+            <summary><span class="step-number">03</span> Wissen prüfen</summary>
+            <p>Ein kurzes Quiz wiederholt die wichtigsten Schritte. Nach dem Abschluss erscheint der Lernpfad im eigenen Verlauf.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap outlook" id="ausblick" aria-labelledby="ausblick-titel">
+      <div class="section-heading">
+        <p class="eyebrow">Ausblick</p>
+        <h2 id="ausblick-titel">Was in Ausbaustufe 1 folgt</h2>
+        <p>Nach dem Lernpilot sind diese Erweiterungen geplant.</p>
+      </div>
+      <dl>
+        <div><dt>Verwaltung</dt><dd>Personen, Gruppen, Standorte und Rollen organisieren.</dd></div>
+        <div><dt>Unterweisungen</dt><dd>Pflichten, Fristen, Wiederholungen und Nachweise verwalten.</dd></div>
+        <div><dt>Akademie</dt><dd>Programme, Anmeldungen, Plätze und Termine koordinieren.</dd></div>
+      </dl>
+    </section>
   </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="wordmark" href="#start" aria-label="Moduvate Startseite">
+        <img src="./assets/moduvate.svg" alt="Moduvate" width="144" height="31">
+      </a>
+      <a class="back-top" href="#start">Nach oben <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
 </body>
 </html>

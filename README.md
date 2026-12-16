@@ -30,11 +30,14 @@ bash scripts/test-image.sh moduvate-website:check
 Der Workflow **Website image** prüft Pull Requests und veröffentlicht getestete
 Builds von `main` unter
 `ghcr.io/dream-island-studio/moduvate-website:sha-<commit>` und `:stable`.
-Nach der ersten Veröffentlichung muss ein Paket-Admin in GHCR die Sichtbarkeit
-auf **Public** stellen und einen anonymen Pull prüfen. Bei einem bestehenden
-Paket muss das Repository Schreibzugriff über **Manage Actions access** haben.
-STRATO übernimmt `stable` über seinen Timer, sobald dieser abgenommen und
-aktiviert ist. DNS und HTTPS liegen auf STRATO.
+Das GHCR-Paket bleibt **privat**. GitHub Actions veröffentlicht mit dem
+Workflow-Token. STRATO lädt das geprüfte `linux/amd64`-Image mit einem
+separaten Nur-Lesezugang über den aktiven 15-Minuten-Timer
+`moduvate-website-update.timer`. Der Container `moduvate-website` bedient
+lokal `http://127.0.0.1:8080/`. Caddy ist für die öffentlichen Domains
+zuständig. Der lokale Erststart ist laut Betriebsübergabe bestätigt. Die
+öffentliche HTTPS-Erreichbarkeit und ein weiterer automatischer Versionswechsel
+werden vom Infrastrukturteam geprüft.
 
 ## Claude Code in der Cloud
 

@@ -3,165 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Moduvate – Modulare Software für dein Team</title>
-  <meta name="description" content="Entdecke 48 geplante Module für Lernen, Personal und Zusammenarbeit. Stelle deine Auswahl zusammen und schätze ab, wie viel du mit Moduvate sparen könntest.">
-  <meta property="og:title" content="Moduvate – Modulare Software für dein Team">
-  <meta property="og:description" content="Entdecke die Module und berechne dein Sparpotenzial.">
-  <meta property="og:image" content="assets/plattform.webp">
-  <meta property="og:locale" content="de_DE">
-  <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script type="module" src="app.js"></script>
+  <title>Moduvate</title>
+  <style>
+    body {
+      margin: 0;
+      background: #fff;
+    }
+
+    main {
+      display: grid;
+      min-height: 100vh;
+      min-height: 100dvh;
+      box-sizing: border-box;
+      place-items: center;
+      padding: 24px;
+    }
+
+    img {
+      display: block;
+      width: min(100%, 820px);
+      height: auto;
+    }
+  </style>
 </head>
 <body>
-  <a href="#main" class="skip">Zum Inhalt</a>
-  <header>
-    <div class="wrap head">
-      <a href="#start" class="brand"><img src="assets/moduvate.svg" width="188" height="40" alt="Moduvate – Startseite"></a>
-      <nav id="nav" aria-label="Hauptnavigation">
-        <a href="#start" aria-current="page">Startseite</a>
-        <a href="#module">Module</a>
-        <a href="#rechner">Sparrechner</a>
-        <a href="#ablauf">So funktioniert’s</a>
-        <a href="#faq">FAQ</a>
-      </nav>
-      <button class="btn outline login" id="login">Anmelden <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#login"></use></svg></button>
-      <button class="square menu" aria-controls="nav" aria-expanded="false" aria-label="Menü öffnen"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu"></use></svg></button>
-    </div>
-  </header>
-  <main id="main" tabindex="-1">
-    <div id="home">
-      <section id="start" class="hero">
-        <div class="wrap grid">
-          <div class="pitch">
-            <div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#layers"></use></svg> Modulare Business-Software</div>
-            <h1>Weniger Tools.<br><span>Mehr Überblick.</span></h1>
-            <p>Moduvate verbindet Lernen, Personal und Projekte in einer Plattform. Wähle die Module, die dein Team braucht, und behalte Aufgaben und Kosten im Blick.</p>
-            <div class="actions">
-              <a class="btn primary" href="#module">Module ansehen <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"></use></svg></a>
-              <a class="btn outline" href="#rechner"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#calc"></use></svg> Ersparnis berechnen</a>
-            </div>
-          </div>
-          <figure class="scene">
-            <img src="assets/plattform.webp" width="1536" height="1024" fetchpriority="high" alt="Ein blaues Band verbindet drei Miniaturbüros für Fortbildung, Teamarbeit und Auswertung.">
-            <button class="pin report" data-id="K15"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chart"></use></svg> Berichte</button>
-            <button class="pin education" data-id="A01"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#learn"></use></svg> Lernen</button>
-            <button class="pin collaboration" data-id="E05"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#team"></use></svg> Teamarbeit</button>
-            <figcaption>KI-generierte Illustration</figcaption>
-          </figure>
-        </div>
-      </section>
-      <section class="wrap section" aria-labelledby="highlights">
-        <div class="row heading">
-          <h2 id="highlights">Module im Überblick</h2>
-          <a class="more" href="#module">Alle 48 Module <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"></use></svg></a>
-        </div>
-        <div class="cards grid" id="featured"></div>
-      </section>
-      <section class="section tinted" id="rechner">
-        <div class="wrap">
-          <div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#calc"></use></svg> Sparrechner</div>
-          <h2>Wie viel könntest du sparen?</h2>
-          <p>Vergleiche die Kosten der Tools, die du ersetzen möchtest, mit deinem Budget für Moduvate. Alle Vorgaben sind frei gewählte Beispielwerte.</p>
-          <div class="grid comparison">
-            <form id="costs" novalidate>
-              <div class="fields">
-                <label>Teamgröße <input inputmode="numeric" name="people" value="20" aria-describedby="people-error" required><span id="people-error"></span></label>
-                <label>Anzahl der bisherigen Tools <input inputmode="numeric" name="tools" value="4" aria-describedby="tools-error" required><span id="tools-error"></span></label>
-                <label>Ø Preis pro Tool und Person im Monat (€)<input inputmode="decimal" name="price" value="12" aria-describedby="price-error" required><span id="price-error"></span></label>
-                <label>Moduvate pro Person im Monat (€)<input inputmode="decimal" name="budget" value="28" aria-describedby="budget-error" required><span id="budget-error"></span></label>
-              </div>
-              <details id="extras">
-                <summary>Umstellung und Zeitersparnis <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#down"></use></svg></summary>
-                <div class="fields">
-                  <label>Einmalige Umstellungskosten (€)<input inputmode="decimal" name="setup" value="0" aria-describedby="setup-error" required><span id="setup-error"></span></label>
-                  <label>Gesparte Minuten pro Person und Woche<input inputmode="decimal" name="minutes" value="0" aria-describedby="minutes-error" required><span id="minutes-error"></span></label>
-                </div>
-              </details>
-              <button type="reset" class="more"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#reset"></use></svg> Beispielwerte laden</button>
-            </form>
-            <div class="result" role="status" aria-atomic="true">
-              <div id="resultData">
-                <strong id="verdict"></strong>
-                <div id="yearly" class="number"></div>
-                <p id="monthly"></p>
-                <div class="row"><span>Bisher pro Monat</span><strong id="old"></strong></div>
-                <div class="track"><div id="oldBar"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#bar"></use></svg></div></div>
-                <div class="row"><span>Mit Moduvate pro Monat</span><strong id="planned"></strong></div>
-                <div class="track"><div id="newBar"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#bar"></use></svg></div></div>
-                <p id="hours" hidden></p>
-              </div>
-              <p id="invalid" hidden>Prüfe die markierten Eingaben, um dein Ergebnis zu sehen.</p>
-            </div>
-          </div>
-          <details class="formula">
-            <summary>Wie wird das berechnet? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#down"></use></svg></summary>
-            <p>Monatskosten bisher = Teamgröße × Anzahl der Tools × Durchschnittspreis. Für Moduvate zählt die Teamgröße mal deinen angenommenen Preis für alle gewählten Module zusammen.</p>
-            <p>Für das erste Jahr ziehen wir von zwölf Monatsdifferenzen die einmaligen Umstellungskosten ab. Gesparte Zeit rechnen wir separat mit 52 Wochen pro Jahr. Wir rechnen sie nicht in Geld um.</p>
-            <p>Das Ergebnis ist eine Schätzung. Die tatsächlichen Preise stehen noch nicht fest. Nutze durchgehend Netto- oder Bruttopreise und berücksichtige nur Lizenzen, die tatsächlich wegfallen.</p>
-          </details>
-        </div>
-      </section>
-      <section id="ablauf" class="wrap section grid workflow">
-        <figure>
-          <img loading="lazy" src="assets/einarbeitung.webp" alt="Eine Kollegin geht mit einem neuen Mitarbeiter die Checkliste für seinen ersten Arbeitstag durch." width="1536" height="1024">
-          <figcaption>KI-generierte Illustration</figcaption>
-        </figure>
-        <div>
-          <div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#link"></use></svg> So funktioniert’s</div>
-          <h2>Der erste Arbeitstag mit Moduvate</h2>
-          <p>So sollen drei Module bei der Einarbeitung zusammenspielen.</p>
-          <ol>
-            <li><button data-id="D01">Personalakte anlegen <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"></use></svg></button><p>Du erfasst die neue Kollegin einmal und ordnest sie ihrem Team zu.</p></li>
-            <li><button data-id="A02">Unterweisung zuweisen <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"></use></svg></button><p>Die Kollegin erhält die passende Unterweisung mit einem Fälligkeitsdatum.</p></li>
-            <li><button data-id="K15">Fortschritt prüfen <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"></use></svg></button><p>Im Bericht siehst du, wer fertig ist und wo noch ein Nachweis fehlt.</p></li>
-          </ol>
-        </div>
-      </section>
-      <section id="faq" class="section tinted">
-        <div class="wrap grid">
-          <h2>Häufige Fragen</h2>
-          <div>
-            <details><summary>Wann kann ich Moduvate nutzen? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>Moduvate ist in Entwicklung. Einen festen Starttermin gibt es noch nicht. Du kannst dir bereits Module merken und mit eigenen Annahmen rechnen.</p></details>
-            <details><summary>Was kostet Moduvate? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>Die Preise sind noch offen. Im Sparrechner kannst du ausprobieren, bis zu welchem monatlichen Preis sich ein Wechsel für dein Team lohnen würde.</p></details>
-            <details><summary>Wo sollen meine Daten liegen? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>Geplant sind Hosting durch Moduvate und der Betrieb auf deinem eigenen Server, auch im Intranet. Welche Variante passt, hängt von deiner IT und deinen Anforderungen ab.</p></details>
-            <details><summary>Wird meine Auswahl gespeichert? <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>Deine Merkliste und deine eigenen Modulideen bleiben in diesem Browser, sofern lokaler Speicher verfügbar ist. Rechenwerte bleiben nur bis zum Neuladen der Seite erhalten. Diese Vorschau nutzt keine externen Analysedienste.</p></details>
-          </div>
-        </div>
-      </section>
-      <div class="wrap section row finish">
-        <h2>Welche Module passen zu deinem Team?</h2>
-        <a class="btn primary" href="#module">Module ansehen <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"></use></svg></a>
-      </div>
-    </div>
-    <section class="wrap section" hidden id="catalog">
-      <div class="row heading">
-        <h1>Modulübersicht</h1>
-        <button id="create" class="btn primary"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg> Neues Modul</button>
-      </div>
-      <p>Entdecke die geplanten Module und merke dir deine Auswahl. Eigene Modulideen kannst du hier als Entwurf ergänzen.</p>
-      <div class="toolbar">
-        <label>Module suchen<input type="search" id="query" placeholder="z. B. Urlaub, Kurse oder Projekte"></label>
-        <label>Bereich<select id="group"><option value="">Alle Bereiche</option></select></label>
-        <button id="bookmarks" class="btn outline" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#saved"></use></svg> <span>Merkliste</span></button>
-      </div>
-      <div role="status" id="count"></div>
-      <div class="cards grid" id="results"></div>
-      <div id="empty" hidden><p>Hier gibt es noch keine passenden Module.</p><button class="more" id="clear">Alle Module zeigen <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"></use></svg></button></div>
-      <a class="btn primary" href="#rechner"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#calc"></use></svg> Ersparnis berechnen</a>
-    </section>
+  <main>
+    <img src="./assets/moduvate.svg" alt="Moduvate" width="820" height="174">
   </main>
-  <footer>
-    <div class="wrap row">
-      <a href="#start" class="brand"><img src="assets/moduvate.svg" width="155" height="33" alt="Moduvate – Startseite"></a>
-      <span class="status">Coming soon</span>
-      <button class="more" id="credits">Bildnachweise</button>
-    </div>
-  </footer>
-  <dialog aria-labelledby="title">
-    <button class="square dismiss" aria-label="Schließen"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"></use></svg></button>
-    <div id="dialogBody"></div>
-  </dialog>
-  <div id="toast" role="status"></div>
 </body>
 </html>

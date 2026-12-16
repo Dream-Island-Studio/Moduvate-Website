@@ -1,0 +1,12 @@
+**
+!Dockerfile
+!index.html
+!style.css
+!app.js
+!modules.js
+!calculator.js
+!assets/
+!assets/*.svg
+!assets/*.webp
+!assets/*.woff2
+!assets/*-LICENSE.txt

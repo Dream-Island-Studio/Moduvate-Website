@@ -10,7 +10,7 @@
 		/>
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 		<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
-		<link rel="stylesheet" href="/style.css?v=20261217-4" />
+		<link rel="stylesheet" href="/style.css?v=20261217-5" />
 	</head>
 	<body>
 		<a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -28,22 +28,40 @@
 		</header>
 
 		<main id="inhalt">
-			<section class="hero">
-				<div class="wrap">
-					<p class="eyebrow">Lernplattform für Unterweisung und Einarbeitung</p>
-					<h1>Pflichtwissen, das im Team wirklich ankommt.</h1>
-					<p class="lead">
-						Moduvate macht aus Unterweisungen kurze Lernpfade fürs Handy, sammelt die Nachweise automatisch und zeigt euch
-						auf einen Blick, wer was noch erledigen muss.
-					</p>
-					<div class="hero-actions">
-						<a class="btn btn-lime" href="#kontakt">Vorführung anfragen</a>
+			<section class="hero" aria-labelledby="hero-heading">
+				<div class="wrap hero-layout">
+					<div class="hero-copy">
+						<p class="eyebrow">Lernplattform für Unternehmen</p>
+						<h1 id="hero-heading">Betriebliches Lernen <em>an einem Ort.</em></h1>
+						<p class="lead">Mit Moduvate erstellt ihr Lernpfade für Einarbeitung, Schulungen und Pflichtunterweisungen. Fortschritt, Fristen und Nachweise bleiben zentral im Blick.</p>
+						<div class="hero-actions">
+							<a class="btn hero-cta" href="#kontakt">Vorführung anfragen <span aria-hidden="true">→</span></a>
+						</div>
 					</div>
-					<div class="product-view" data-view="desktop" role="group" aria-label="Lernbereich am Desktop"><div class="frame desktop"><aside><div class="brand"><img src="/assets/moduvate.svg" alt="Moduvate" width="136" height="29" />
-</div><span class="company">Nordhafen Logistik GmbH</span><span class="active">Lernen</span><span>Belohnungen</span><span>Nachweise</span></aside>
-<div><div class="bar">Nordhafen Logistik GmbH › Lernen</div><div class="workspace stack"><small>Dein Lernbereich</small><h3>Hallo Jonas!</h3><p class="muted">Noch ca. 3 Minuten in deinem offenen Lernpfad.</p><div class="stats"><div class="stat">Offen<strong>1</strong>Lernpfad</div><div class="stat">Wiederholen<strong>0</strong>Fragen</div><div class="stat">Abgeschlossen<strong>0</strong>Lernpfade</div></div>
-<div class="cols"><div class="path"><span class="badge">Als Nächstes fällig</span><h4>Einführung Wareneingang</h4><small>3 Schritte · 0 % abgeschlossen</small><br><span class="pill">▶ Jetzt starten</span></div><div class="panel"><h4>Pflichtfristen</h4><small>Fristen für zugewiesene Unterweisungen erscheinen hier.</small></div></div>
-<div class="panel"><span class="badge">Ausbildung</span><h4>Fachkraft Lager</h4><small>Einführung Wareneingang · 0 von 1 Lernpfaden bestanden</small></div></div></div></div></div>
+
+					<div class="product-view hero-preview" data-view="desktop" role="group" aria-label="Beispiel für einen persönlichen Lernbereich">
+						<div class="preview-bar">
+							<img src="/assets/moduvate.svg" alt="Moduvate" width="103" height="22" />
+							<span>Mein Lernbereich</span>
+						</div>
+						<div class="preview-body">
+							<h2>Hallo Jonas!</h2>
+							<p>Hier geht es mit deiner Einarbeitung weiter.</p>
+							<div class="preview-course">
+								<span class="preview-label">Einarbeitung</span>
+								<h3>Einführung Wareneingang</h3>
+								<div class="preview-progress">
+									<span>1 von 3 Schritten</span>
+									<span>33&nbsp;%</span>
+								</div>
+								<meter aria-label="Fortschritt im Lernpfad" min="0" max="3" value="1">1 von 3 Schritten</meter>
+							</div>
+							<dl class="preview-summary">
+								<div><dt>Nächster Schritt</dt><dd>Wareneingangskontrolle</dd></div>
+								<div><dt>Fällig</dt><dd>Bis Freitag</dd></div>
+							</dl>
+						</div>
+					</div>
 				</div>
 			</section>
 

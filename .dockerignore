@@ -1,10 +1,12 @@
 **
 !Dockerfile
 !index.html
+!impressum.html
+!datenschutz.html
+!agb.html
+!favicon.svg
 !style.css
-!app.js
-!modules.js
-!calculator.js
+!nginx.conf
 !assets/
 !assets/*.svg
 !assets/*.webp

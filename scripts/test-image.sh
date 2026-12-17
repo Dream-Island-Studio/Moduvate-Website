@@ -18,3 +18,11 @@ done
 
 fetch / | cmp - index.html
 fetch /assets/moduvate.svg | cmp - assets/moduvate.svg
+for page in impressum datenschutz agb; do
+  fetch "/$page" | cmp - "$page.html"
+done
+fetch /favicon.svg | cmp - favicon.svg
+fetch /assets/lernen-desktop.webp | cmp - assets/lernen-desktop.webp
+for name in moduvate dream-island-studio; do
+  fetch "/assets/$name.png" | cmp - <(base64 -d "assets/$name.png.b64")
+done

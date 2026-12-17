@@ -1,132 +1,206 @@
 <!doctype html>
 <html lang="de">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Moduvate entwickelt eine Lernplattform für Teams. Entdecke den ersten Lernpilot mit Kurseditor, Lernpfaden und Lernkontrollen.">
-  <title>Moduvate — Lernplattform für Teams</title>
-  <link rel="stylesheet" href="./style.css">
-</head>
-<body>
-  <a class="skip" href="#inhalt">Zum Inhalt</a>
-  <header class="site-header" id="start">
-    <div class="wrap header-inner">
-      <a class="wordmark" href="#start" aria-label="Moduvate Startseite">
-        <img src="./assets/moduvate.svg" alt="Moduvate" width="168" height="36">
-      </a>
-      <nav aria-label="Hauptnavigation">
-        <a href="#funktionen">Funktionen</a>
-        <a href="#beispiel">Lernpfad-Beispiel</a>
-        <a href="#ausblick">Ausblick</a>
-      </nav>
-    </div>
-  </header>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Moduvate – Unterweisungen und Lernen für Teams</title>
+		<meta
+			name="description"
+			content="Moduvate macht Pflichtunterweisungen, Einarbeitung und Arbeitssicherheit einfach: kurze Lernpfade am Handy, Nachweise mit Unterschrift und eine Verwaltung, die mitdenkt."
+		/>
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="stylesheet" href="/style.css" />
+	</head>
+	<body>
+		<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+		<header class="top">
+			<div class="wrap">
+				<a class="logo" href="/" aria-label="Moduvate Startseite"><img src="/assets/moduvate.svg" alt="Moduvate" width="141" height="30" /></a>
+				<nav aria-label="Hauptnavigation">
+					<a href="#funktionen">Funktionen</a>
+					<a href="#ablauf">So startet ihr</a>
+				</nav>
+				<div class="top-actions">
+					<a class="btn btn-outline" href="mailto:info@moduvate.de?subject=Anfrage%20Moduvate">Kontakt</a>
+				</div>
+			</div>
+		</header>
 
-  <main id="inhalt">
-    <section class="hero" aria-labelledby="titel">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">Lernplattform für Teams</p>
-          <h1 id="titel">Aus Wissen werden <span>Lernpfade.</span></h1>
-          <p class="intro">Kurse erstellen, zu geführten Lernpfaden verbinden und mit deinem Team teilen. Im ersten Moduvate-Lernpilot steht genau dieser Ablauf im Mittelpunkt.</p>
-          <div class="actions">
-            <a class="button primary" href="#beispiel">Lernpfad ansehen <span aria-hidden="true">→</span></a>
-            <a class="button secondary" href="#funktionen">Funktionen entdecken</a>
-          </div>
-        </div>
+		<main id="inhalt">
+			<section class="hero">
+				<div class="wrap">
+					<p class="eyebrow">Lernplattform für Unterweisung und Einarbeitung</p>
+					<h1>Pflichtwissen, das im Team wirklich ankommt.</h1>
+					<p class="lead">
+						Moduvate macht aus Unterweisungen kurze Lernpfade fürs Handy, sammelt die Nachweise automatisch und zeigt euch
+						auf einen Blick, wer was noch erledigen muss.
+					</p>
+					<div class="hero-actions">
+						<a class="btn btn-lime" href="#kontakt">Vorführung anfragen</a>
+					</div>
+					<div class="example example-desktop"><img
+						class="hero-shot"
+						src="/assets/lernen-desktop.webp"
+						width="1440"
+						height="1000"
+						alt="Lernbereich in Moduvate: Begrüßung, der nächste fällige Lernpfad mit Fortschritt und die eigenen Pflichtfristen"
+					/></div>
+				</div>
+			</section>
 
-        <figure class="product">
-          <div class="product-bar">
-            <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-            <figcaption>Beispielansicht · Lernbereich</figcaption>
-          </div>
-          <img class="product-photo" src="./assets/unterweisung.webp" alt="Zwei Mitarbeitende sehen gemeinsam auf ein Tablet in einer Werkhalle" width="1200" height="500" fetchpriority="high">
-          <div class="product-content">
-            <div class="product-heading">
-              <div>
-                <p class="small-label">Mein Lernpfad</p>
-                <h2>Start im Team</h2>
-              </div>
-              <span class="status">In Arbeit</span>
-            </div>
-            <div class="progress-label"><span>Fortschritt</span><strong>2 von 3 Schritten</strong></div>
-            <progress value="2" max="3" aria-label="Lernfortschritt">2 von 3</progress>
-            <div class="next-step"><span>Als Nächstes</span><strong>Wissenscheck</strong></div>
-          </div>
-        </figure>
-      </div>
-    </section>
+			<section>
+				<div class="wrap">
+					<p class="eyebrow">Warum Moduvate</p>
+					<h2>Weniger Papier, mehr Sicherheit im Alltag.</h2>
+					<div class="points">
+						<div class="point">
+							<span class="tag tag-lime">Kurz und mobil</span>
+							<h3>Lernen in Minuten</h3>
+							<p>Kleine Schritte statt langer Folien. Jede Person lernt am Handy oder am Rechner, wann es passt.</p>
+						</div>
+						<div class="point">
+							<span class="tag tag-pink">Dokumentiert</span>
+							<h3>Nachweise inklusive</h3>
+							<p>Abschlüsse, Unterschriften und Praxistermine werden festgehalten und sind jederzeit abrufbar.</p>
+						</div>
+						<div class="point">
+							<span class="tag tag-lav">Motivierend</span>
+							<h3>Spielerisch dranbleiben</h3>
+							<p>Memory, Zuordnungen, Wissensduelle und Belohnungen sorgen dafür, dass Wissen hängen bleibt.</p>
+						</div>
+						<div class="point">
+							<span class="tag tag-green">Datenschutz</span>
+							<h3>Gehostet in Deutschland</h3>
+							<p>Eure Daten liegen auf Servern in Deutschland, getrennt für jede Firma.</p>
+						</div>
+					</div>
+				</div>
+			</section>
 
-    <section class="section wrap" id="funktionen" aria-labelledby="funktionen-titel">
-      <div class="section-heading">
-        <p class="eyebrow">Der erste Lernpilot</p>
-        <h2 id="funktionen-titel">Vom ersten Kurs bis zum Abschluss</h2>
-        <p>Drei Arbeitsschritte verbinden Redaktion und Lernen.</p>
-      </div>
-      <div class="cards">
-        <article class="card">
-          <span class="icon"><svg aria-hidden="true"><use href="./assets/icons.svg#file"/></svg></span>
-          <h3>Kurse erstellen</h3>
-          <p>Lektionen mit Text, Medien und Downloads gestalten, in Modulen ordnen und vor der Veröffentlichung in der Vorschau ansehen.</p>
-        </article>
-        <article class="card">
-          <span class="icon"><svg aria-hidden="true"><use href="./assets/icons.svg#layers"/></svg></span>
-          <h3>Lernpfade teilen</h3>
-          <p>Veröffentlichte Kursfassungen verbinden, eine Reihenfolge festlegen und den Lernpfad über einen geschützten Link freigeben.</p>
-        </article>
-        <article class="card">
-          <span class="icon"><svg aria-hidden="true"><use href="./assets/icons.svg#chart"/></svg></span>
-          <h3>Fortschritt festhalten</h3>
-          <p>Am gespeicherten Stand weiterlernen, das Wissen im Quiz prüfen und den eigenen Abschluss im Verlauf wiederfinden.</p>
-        </article>
-      </div>
-    </section>
+			<section id="funktionen" class="flush">
+				<div class="wrap">
+					<article class="feature">
+						<div>
+							<p class="eyebrow">Für Mitarbeitende</p>
+							<h2>Der nächste Schritt ist immer klar.</h2>
+							<p>
+								Beim Öffnen sieht jede Person sofort, welcher Lernpfad als Nächstes dran ist und wie lange er ungefähr dauert.
+								Fristen und offene Wiederholungen stehen gleich daneben.
+							</p>
+							<ul>
+								<li>Läuft im Browser, ohne App-Installation</li>
+								<li>Fortschritt wird automatisch gespeichert</li>
+								<li>Fragen direkt an die Führungskraft stellen</li>
+							</ul>
+						</div>
+						<div class="shot">
+							<img src="/assets/lernen-mobil.webp" width="540" height="998" alt="Moduvate auf dem Smartphone: Begrüßung und offener Lernpfad" loading="lazy" />
+						</div>
+					</article>
 
-    <section class="section example-section" id="beispiel" aria-labelledby="beispiel-titel">
-      <div class="wrap example-grid">
-        <div>
-          <p class="eyebrow">Ein Lernpfad als Beispiel</p>
-          <h2 id="beispiel-titel">Start im Team</h2>
-          <p class="section-copy">Vom Ankommen bis zum Wissenscheck. Öffne einen Schritt und sieh, wie neue Mitarbeitende durch einen beispielhaften Lernpfad geführt werden.</p>
-        </div>
-        <div class="steps">
-          <details open>
-            <summary><span class="step-number">01</span> Ankommen und orientieren</summary>
-            <p>Eine kurze Einführung stellt das Team vor. Eine Checkliste fasst zusammen, was am ersten Tag wichtig ist.</p>
-          </details>
-          <details>
-            <summary><span class="step-number">02</span> Abläufe kennenlernen</summary>
-            <p>Eine Lektion erklärt, wie Übergaben funktionieren und wo Unterlagen zu finden sind. Der Lernstand bleibt für später gespeichert.</p>
-          </details>
-          <details>
-            <summary><span class="step-number">03</span> Wissen prüfen</summary>
-            <p>Ein kurzes Quiz wiederholt die wichtigsten Schritte. Nach dem Abschluss erscheint der Lernpfad im eigenen Verlauf.</p>
-          </details>
-        </div>
-      </div>
-    </section>
+					<article class="feature">
+						<div>
+							<p class="eyebrow">Lernbausteine</p>
+							<h2>Mehr als Multiple Choice.</h2>
+							<p>
+								Lückentexte, Reihenfolgen, Hotspots auf Fotos, Memory, Grundrisse, Videos und kleine Simulationen: Inhalte
+								lassen sich so zeigen, wie sie im Betrieb wirklich vorkommen.
+							</p>
+							<ul>
+								<li>Fertige Bibliotheken für typische Unterweisungen</li>
+								<li>KI-Assistent hilft beim Erstellen eigener Inhalte</li>
+								<li>Import aus SCORM, Moodle und H5P</li>
+							</ul>
+						</div>
+						<div class="shot">
+							<img src="/assets/memory.webp" width="540" height="913" alt="Memory-Spiel mit Sicherheitszeichen wie Feuerlöscher und Erste Hilfe" loading="lazy" />
+						</div>
+					</article>
 
-    <section class="section wrap outlook" id="ausblick" aria-labelledby="ausblick-titel">
-      <div class="section-heading">
-        <p class="eyebrow">Ausblick</p>
-        <h2 id="ausblick-titel">Was in Ausbaustufe 1 folgt</h2>
-        <p>Nach dem Lernpilot sind diese Erweiterungen geplant.</p>
-      </div>
-      <dl>
-        <div><dt>Verwaltung</dt><dd>Personen, Gruppen, Standorte und Rollen organisieren.</dd></div>
-        <div><dt>Unterweisungen</dt><dd>Pflichten, Fristen, Wiederholungen und Nachweise verwalten.</dd></div>
-        <div><dt>Akademie</dt><dd>Programme, Anmeldungen, Plätze und Termine koordinieren.</dd></div>
-      </dl>
-    </section>
-  </main>
+					<article class="feature">
+						<div>
+							<p class="eyebrow">Nachweise</p>
+							<h2>Unterschrieben, abgelegt, fertig.</h2>
+							<p>
+								Wo eine Unterschrift nötig ist, unterschreiben Lernende und verantwortliche Person direkt auf dem Gerät oder
+								laden einen Papierbogen hoch. Alles landet automatisch bei den Nachweisen.
+							</p>
+							<ul>
+								<li>Digitale oder Papier-Unterschrift</li>
+								<li>Praxistermine mit Bestätigung</li>
+								<li>Export für Prüfungen und Audits</li>
+							</ul>
+						</div>
+						<div class="shot">
+							<img src="/assets/unterschrift.webp" width="540" height="998" alt="Unterschriftsseite mit offenen Unterschriften von lernender und verantwortlicher Person" loading="lazy" />
+						</div>
+					</article>
 
-  <footer>
-    <div class="wrap footer-inner">
-      <a class="wordmark" href="#start" aria-label="Moduvate Startseite">
-        <img src="./assets/moduvate.svg" alt="Moduvate" width="144" height="31">
-      </a>
-      <a class="back-top" href="#start">Nach oben <span aria-hidden="true">↑</span></a>
-    </div>
-  </footer>
-</body>
+					<article class="feature">
+						<div>
+							<p class="eyebrow">Für Führungskräfte</p>
+							<h2>Rückfragen da beantworten, wo sie entstehen.</h2>
+							<p>
+								Bleibt jemand an einer Aufgabe hängen, sieht die Führungskraft genau die Seite und die Eingaben dazu und kann
+								direkt antworten oder einen passenden Lernbaustein mitschicken.
+							</p>
+							<ul>
+								<li>Team-Übersicht mit offenen Pflichten</li>
+								<li>Rollen und Zuständigkeiten je Abteilung</li>
+								<li>Lernpfade je Abteilung als Pflicht oder freiwillig</li>
+							</ul>
+						</div>
+						<div class="shot">
+							<div class="example example-questions"><img src="/assets/fragen.webp" width="1200" height="814" alt="Rückfrage einer Mitarbeiterin mit ihren Eingaben im Lückentext und Antwortfeld" loading="lazy" /></div>
+						</div>
+					</article>
+				</div>
+			</section>
+
+			<section id="ablauf" class="steps">
+				<div class="wrap">
+					<p class="eyebrow">So startet ihr</p>
+					<h2>In drei Schritten zur ersten Unterweisung.</h2>
+					<ol>
+						<li>
+							<h3>Zugang anfragen</h3>
+							<p>Schreibt uns kurz, wie viele Personen lernen sollen. Wir richten eure Firma ein.</p>
+						</li>
+						<li>
+							<h3>Team einladen</h3>
+							<p>Personen per Liste importieren oder einzeln einladen. Die Anmeldung läuft per E-Mail-Code, ohne Passwort.</p>
+						</li>
+						<li>
+							<h3>Lernpfade zuweisen</h3>
+							<p>Fertige Inhalte nutzen oder eigene erstellen und an Abteilungen zuweisen. Den Rest erledigt Moduvate.</p>
+						</li>
+					</ol>
+				</div>
+			</section>
+
+
+			<section id="kontakt" class="cta">
+				<div class="wrap">
+					<h2>Bereit für Unterweisungen ohne Zettelwirtschaft?</h2>
+					<p class="lead">Schreibt uns, wir zeigen euch Moduvate gern in einer kurzen Vorführung.</p>
+					<div class="hero-actions">
+						<a class="btn btn-lime" href="mailto:info@moduvate.de?subject=Anfrage%20Moduvate">info@moduvate.de schreiben</a>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<footer>
+			<div class="wrap">
+				<img src="/assets/moduvate.svg" alt="Moduvate" width="113" height="24" class="foot-logo" />
+				<small>© 2026 Dream Island Studio</small>
+				<nav aria-label="Rechtliches">
+					<a href="/impressum">Impressum</a>
+					<a href="/datenschutz">Datenschutz</a>
+					<a href="/agb">AGB</a>
+				</nav>
+			</div>
+		</footer>
+	</body>
 </html>

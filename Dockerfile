@@ -1,5 +1,6 @@
 FROM nginx:stable-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce
-COPY --chmod=0644 index.html style.css app.js modules.js calculator.js /usr/share/nginx/html/
+COPY --chmod=0644 index.html impressum.html datenschutz.html agb.html favicon.svg style.css /usr/share/nginx/html/
+COPY --chmod=0644 nginx.conf /etc/nginx/conf.d/default.conf
 COPY --chmod=a=rX assets/ /usr/share/nginx/html/assets/
 # Decode the two email signature images for static hosting.
 RUN cd /usr/share/nginx/html/assets && \

@@ -1,28 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {compare, parseField} from './calculator.js';
-import {groups, modules} from './modules.js';
+import { readFile, access } from 'node:fs/promises';
 
-const example = {people:20, tools:3, price:12, budget:28, setup:0, minutes:0};
-test('Beispielkosten in Cent und Zeit in Stunden', () => {
-  assert.deepEqual(compare({...example, setup:200, minutes:15}), {
-    old:72000, planned:56000, monthly:16000, yearly:172000, hours:260,
+for (const page of ['index', 'impressum', 'datenschutz', 'agb']) {
+  test(`Moduvate-Seite ${page} mit gültigen lokalen Verweisen`, async () => {
+    const html = await readFile(new URL(`${page}.html`, import.meta.url), 'utf8');
+    assert.doesNotMatch(html, /sipalo|anmelden|\/login/i);
+    assert.match(html, /<title>[^<]*Moduvate/);
+    assert.match(html, /\/assets\/moduvate\.svg/);
+    for (const [, path] of html.matchAll(/(?:href|src)="\/([^"#]+)"/g)) {
+      const file = ['impressum', 'datenschutz', 'agb'].includes(path) ? path + '.html' : path;
+      await access(new URL(file, import.meta.url));
+    }
   });
-});
-test('Mehrkosten und Kostengleichheit', () => {
-  assert.equal(compare({...example, budget:37}).yearly, -24000);
-  assert.equal(compare({...example, setup:1920}).yearly, 0);
-  assert.equal(compare({...example, price:0.1, budget:0.3}).monthly, 0);
-});
-test('Deutsche Eingaben und Grenzfälle', () => {
-  assert.equal(parseField('price',' 0,25 ').value, 0.25);
-  assert.equal(parseField('price','0').value,0);
-  for (const raw of ['-2','0','1.2','2e4','','100001']) assert.ok(parseField('people',raw).error);
-  for (const raw of ['-1','1,234','1.000,00','€','']) assert.ok(parseField('budget',raw).error);
-});
-test('Alle 48 Profile sind eindeutig und einem Bereich zugeordnet', () => {
-  assert.deepEqual(modules.slice(0,3).map(item => item.id), ['A02','A01','F01']);
-  assert.equal(modules.length,48);
-  assert.equal(new Set(modules.map(item => item.id)).size,48);
-  for (const item of modules) assert.ok(groups[item.id[0]] && item.text && item.icon);
-});
+}

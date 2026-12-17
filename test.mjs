@@ -7,8 +7,10 @@ for (const page of ['index', 'impressum', 'datenschutz', 'agb']) {
     const html = await readFile(new URL(`${page}.html`, import.meta.url), 'utf8');
     assert.doesNotMatch(html, /sipalo|anmelden|\/login/i);
     assert.match(html, /<title>[^<]*Moduvate/);
+    assert.ok(html.includes('href="/style.css?v=20261217-2"'));
     assert.match(html, /\/assets\/moduvate\.svg/);
-    for (const [, path] of html.matchAll(/(?:href|src)="\/([^"#]+)"/g)) {
+    for (const [, url] of html.matchAll(/(?:href|src)="\/([^"#]+)"/g)) {
+      const [path] = url.split('?');
       const file = ['impressum', 'datenschutz', 'agb'].includes(path) ? path + '.html' : path;
       await access(new URL(file, import.meta.url));
     }

@@ -1,14 +1,7 @@
 const track = document.querySelector('#use-case-cards');
-const controls = document.querySelector('.use-cases-controls');
-const playback = controls.querySelector('[data-playback]');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let playing = !reducedMotion.matches;
 let hovering = false;
-
-function updatePlayback() {
-	playback.textContent = playing ? 'Pause' : 'Abspielen';
-	playback.setAttribute('aria-label', playing ? 'Karten automatisch weiterblättern pausieren' : 'Karten automatisch weiterblättern');
-}
 
 function move(direction) {
 	const cards = Array.from(track.children);
@@ -22,17 +15,17 @@ function move(direction) {
 	});
 }
 
-controls.hidden = false;
-updatePlayback();
-controls.querySelector('[data-previous]').addEventListener('click', () => move(-1));
-controls.querySelector('[data-next]').addEventListener('click', () => move(1));
-playback.addEventListener('click', () => {
-	playing = !playing;
-	updatePlayback();
+track.addEventListener('keydown', event => {
+	if (event.key === ' ') {
+		event.preventDefault();
+		playing = !playing;
+	} else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+		event.preventDefault();
+		move(event.key === 'ArrowLeft' ? -1 : 1);
+	}
 });
 reducedMotion.addEventListener('change', event => {
 	playing = !event.matches;
-	updatePlayback();
 });
 track.addEventListener('pointerenter', event => {
 	hovering = event.pointerType === 'mouse';
@@ -41,7 +34,7 @@ track.addEventListener('pointerleave', () => {
 	hovering = false;
 });
 window.setInterval(() => {
-	if (playing && !hovering && !document.hidden && !track.contains(document.activeElement) && !controls.contains(document.activeElement)) {
+	if (playing && !hovering && !document.hidden) {
 		move(1);
 	}
 }, 5200);

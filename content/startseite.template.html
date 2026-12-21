@@ -3,10 +3,10 @@
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>Moduvate – Unterweisungen und Lernen für Teams</title>
+		<title>{{seo.titel}}</title>
 		<meta
 			name="description"
-			content="Moduvate macht Pflichtunterweisungen, Einarbeitung und Arbeitssicherheit einfach: kurze Lernpfade am Handy, Nachweise mit Unterschrift und eine Verwaltung, die mitdenkt."
+			content="{{seo.beschreibung}}"
 		/>
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 		<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
@@ -32,11 +32,11 @@
 			<section class="hero" aria-labelledby="hero-heading">
 				<div class="wrap hero-layout">
 					<div class="hero-copy">
-						<p class="eyebrow">Lernplattform für Unternehmen</p>
-						<h1 id="hero-heading">Betriebliches Lernen <em>an einem Ort.</em></h1>
-						<p class="lead">Mit Moduvate erstellt ihr Lernpfade für Einarbeitung, Schulungen und Pflichtunterweisungen. Fortschritt, Fristen und Nachweise bleiben zentral im Blick.</p>
+						<p class="eyebrow">{{einstieg.rubrik}}</p>
+						<h1 id="hero-heading">{{einstieg.titel}} <em>{{einstieg.hervorhebung}}</em></h1>
+						<p class="lead">{{einstieg.einleitung}}</p>
 						<div class="hero-actions">
-							<a class="btn hero-cta" href="#kontakt">Vorführung anfragen <span aria-hidden="true">→</span></a>
+							<a class="btn hero-cta" href="#kontakt">{{einstieg.button}} <span aria-hidden="true">→</span></a>
 						</div>
 					</div>
 
@@ -68,28 +68,28 @@
 
 			<section>
 				<div class="wrap">
-					<p class="eyebrow">Warum Moduvate</p>
-					<h2>Weniger Papier, mehr Sicherheit im Alltag.</h2>
+					<p class="eyebrow">{{vorteile.rubrik}}</p>
+					<h2>{{vorteile.abschnittstitel}}</h2>
 					<div class="points">
 						<div class="point">
 							<span class="tag tag-lime">Kurz und mobil</span>
-							<h3>Lernen in Minuten</h3>
-							<p>Kleine Schritte statt langer Folien. Jede Person lernt am Handy oder am Rechner, wann es passt.</p>
+							<h3>{{vorteile.kartentitel}}</h3>
+							<p>{{vorteile.text}}</p>
 						</div>
 						<div class="point">
 							<span class="tag tag-pink">Dokumentiert</span>
-							<h3>Nachweise inklusive</h3>
-							<p>Abschlüsse, Unterschriften und Praxistermine werden festgehalten und sind jederzeit abrufbar.</p>
+							<h3>{{vorteile.kartentitel2}}</h3>
+							<p>{{vorteile.text2}}</p>
 						</div>
 						<div class="point">
 							<span class="tag tag-lav">Motivierend</span>
-							<h3>Spielerisch dranbleiben</h3>
-							<p>Memory, Zuordnungen, Wissensduelle und Belohnungen sorgen dafür, dass Wissen hängen bleibt.</p>
+							<h3>{{vorteile.kartentitel3}}</h3>
+							<p>{{vorteile.text3}}</p>
 						</div>
 						<div class="point">
 							<span class="tag tag-green">Datenschutz</span>
-							<h3>Gehostet in Deutschland</h3>
-							<p>Eure Daten liegen auf Servern in Deutschland, getrennt für jede Firma.</p>
+							<h3>{{vorteile.kartentitel4}}</h3>
+							<p>{{vorteile.text4}}</p>
 						</div>
 					</div>
 				</div>
@@ -99,16 +99,15 @@
 				<div class="wrap">
 					<article class="feature">
 						<div>
-							<p class="eyebrow">Für Mitarbeitende</p>
-							<h2>Der nächste Schritt ist immer klar.</h2>
+							<p class="eyebrow">{{mitarbeitende.rubrik}}</p>
+							<h2>{{mitarbeitende.abschnittstitel}}</h2>
 							<p>
-								Beim Öffnen sieht jede Person sofort, welcher Lernpfad als Nächstes dran ist und wie lange er ungefähr dauert.
-								Fristen und offene Wiederholungen stehen gleich daneben.
+								{{mitarbeitende.text}}
 							</p>
 							<ul>
-								<li>Läuft im Browser, ohne App-Installation</li>
-								<li>Fortschritt wird automatisch gespeichert</li>
-								<li>Fragen direkt an die Führungskraft stellen</li>
+								<li>{{mitarbeitende.stichpunkt}}</li>
+								<li>{{mitarbeitende.stichpunkt2}}</li>
+								<li>{{mitarbeitende.stichpunkt3}}</li>
 							</ul>
 						</div>
 						<div class="shot">
@@ -119,16 +118,15 @@
 
 					<article class="feature">
 						<div>
-							<p class="eyebrow">Lernbausteine</p>
-							<h2>Mehr als Multiple Choice.</h2>
+							<p class="eyebrow">{{lernbausteine.rubrik}}</p>
+							<h2>{{lernbausteine.abschnittstitel}}</h2>
 							<p>
-								Lückentexte, Reihenfolgen, Hotspots auf Fotos, Memory, Grundrisse, Videos und kleine Simulationen: Inhalte
-								lassen sich so zeigen, wie sie im Betrieb wirklich vorkommen.
+								{{lernbausteine.text}}
 							</p>
 							<ul>
-								<li>Fertige Bibliotheken für typische Unterweisungen</li>
-								<li>KI-Assistent hilft beim Erstellen eigener Inhalte</li>
-								<li>Import aus SCORM, Moodle und H5P</li>
+								<li>{{lernbausteine.stichpunkt}}</li>
+								<li>{{lernbausteine.stichpunkt2}}</li>
+								<li>{{lernbausteine.stichpunkt3}}</li>
 							</ul>
 						</div>
 						<div class="shot">
@@ -143,16 +141,15 @@
 
 					<article class="feature">
 						<div>
-							<p class="eyebrow">Nachweise</p>
-							<h2>Unterschrieben, abgelegt, fertig.</h2>
+							<p class="eyebrow">{{nachweise.rubrik}}</p>
+							<h2>{{nachweise.abschnittstitel}}</h2>
 							<p>
-								Wo eine Unterschrift nötig ist, unterschreiben Lernende und verantwortliche Person direkt auf dem Gerät oder
-								laden einen Papierbogen hoch. Alles landet automatisch bei den Nachweisen.
+								{{nachweise.text}}
 							</p>
 							<ul>
-								<li>Digitale oder Papier-Unterschrift</li>
-								<li>Praxistermine mit Bestätigung</li>
-								<li>Export für Prüfungen und Audits</li>
+								<li>{{nachweise.stichpunkt}}</li>
+								<li>{{nachweise.stichpunkt2}}</li>
+								<li>{{nachweise.stichpunkt3}}</li>
 							</ul>
 						</div>
 						<div class="shot">
@@ -163,16 +160,15 @@
 
 					<article class="feature">
 						<div>
-							<p class="eyebrow">Für Führungskräfte</p>
-							<h2>Rückfragen da beantworten, wo sie entstehen.</h2>
+							<p class="eyebrow">{{fuehrungskraefte.rubrik}}</p>
+							<h2>{{fuehrungskraefte.abschnittstitel}}</h2>
 							<p>
-								Bleibt jemand an einer Aufgabe hängen, sieht die Führungskraft genau die Seite und die Eingaben dazu und kann
-								direkt antworten oder einen passenden Lernbaustein mitschicken.
+								{{fuehrungskraefte.text}}
 							</p>
 							<ul>
-								<li>Team-Übersicht mit offenen Pflichten</li>
-								<li>Rollen und Zuständigkeiten je Abteilung</li>
-								<li>Lernpfade je Abteilung als Pflicht oder freiwillig</li>
+								<li>{{fuehrungskraefte.stichpunkt}}</li>
+								<li>{{fuehrungskraefte.stichpunkt2}}</li>
+								<li>{{fuehrungskraefte.stichpunkt3}}</li>
 							</ul>
 						</div>
 						<div class="shot">
@@ -192,34 +188,34 @@
 			<section id="ablauf" class="use-cases" aria-labelledby="use-cases-heading">
 				<div class="wrap">
 					<div class="use-cases-heading">
-						<h2 id="use-cases-heading">Wofür ihr Moduvate einsetzen könnt</h2>
+						<h2 id="use-cases-heading">{{einsatzbereiche.abschnittstitel}}</h2>
 					</div>
 					<div id="use-case-cards" class="points use-case-cards" tabindex="0" role="region" aria-label="Einsatzbereiche. Mit Pfeiltasten blättern und mit der Leertaste pausieren oder fortsetzen.">
 						<article class="point">
-							<h3>Einarbeitung</h3>
-							<p>Gebt neuen Mitarbeitenden einen Lernpfad für ihre ersten Tage, von der Einführung bis zu den Abläufen in der Abteilung.</p>
+							<h3>{{einsatzbereiche.kartentitel}}</h3>
+							<p>{{einsatzbereiche.text}}</p>
 						</article>
 						<article class="point">
-							<h3>Schulung und Weiterbildung</h3>
-							<p>Bündelt Fachwissen und interne Prozesse in kurzen Lernbausteinen, die eure Teams im Arbeitsalltag nutzen können.</p>
+							<h3>{{einsatzbereiche.kartentitel2}}</h3>
+							<p>{{einsatzbereiche.text2}}</p>
 						</article>
 						<article class="point">
-							<h3>Pflichtunterweisungen</h3>
-							<p>Weist Unterweisungen zu, behaltet Fristen im Blick und legt die Nachweise zentral ab.</p>
+							<h3>{{einsatzbereiche.kartentitel3}}</h3>
+							<p>{{einsatzbereiche.text3}}</p>
 						</article>
 						<article class="point">
-							<h3>Kundenakademie</h3>
-							<p>Zeigt euren Kunden, wie sie eure Produkte einsetzen. Stellt Anleitungen, kurze Schulungen und wiederkehrende Arbeitsschritte zentral bereit.</p>
+							<h3>{{einsatzbereiche.kartentitel4}}</h3>
+							<p>{{einsatzbereiche.text4}}</p>
 						</article>
 						<article class="point use-case-planned">
 							<span class="tag tag-lime">Coming soon</span>
-							<h3>Moduvate für Schulen</h3>
-							<p>Geplant sind Bereiche für Klassen und Lehrkräfte, um Stundenpläne, Lerninhalte und Aufgaben zu organisieren.</p>
+							<h3>{{einsatzbereiche.kartentitel5}}</h3>
+							<p>{{einsatzbereiche.text5}}</p>
 						</article>
 						<article class="point use-case-planned">
 							<span class="tag tag-lime">Coming soon</span>
-							<h3>Dateien und Office-Anwendungen</h3>
-							<p>Dateien zentral ablegen und teilen. Geplant ist außerdem, Texte, Tabellen und Präsentationen direkt in Moduvate zu bearbeiten.</p>
+							<h3>{{einsatzbereiche.kartentitel6}}</h3>
+							<p>{{einsatzbereiche.text6}}</p>
 						</article>
 					</div>
 				</div>
@@ -228,8 +224,8 @@
 
 			<section id="kontakt" class="cta">
 				<div class="wrap">
-					<h2>Lernt Moduvate in einer Vorführung kennen</h2>
-					<p class="lead">Erzählt uns, was ihr abbilden möchtet. Wir zeigen euch, wie Lernpfade, Schulungen und Nachweise in Moduvate zusammenspielen.</p>
+					<h2>{{kontakt.abschnittstitel}}</h2>
+					<p class="lead">{{kontakt.text}}</p>
 					<div class="hero-actions">
 						<a class="btn btn-lime" href="mailto:info@moduvate.de?subject=Anfrage%20Moduvate">info@moduvate.de schreiben</a>
 					</div>

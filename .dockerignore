@@ -1,6 +1,10 @@
 **
 !Dockerfile
-!index.html
+!content/
+!content/startseite.json
+!content/startseite.template.html
+!scripts/
+!scripts/render-home.mjs
 !impressum.html
 !datenschutz.html
 !agb.html

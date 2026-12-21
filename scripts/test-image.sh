@@ -16,7 +16,8 @@ for attempt in {1..10}; do
   sleep 1
 done
 
-fetch / | cmp - index.html
+expected_home=$(node scripts/render-home.mjs)
+fetch / | cmp - <(printf '%s\n' "$expected_home")
 fetch /assets/moduvate.svg | cmp - assets/moduvate.svg
 for page in impressum datenschutz agb; do
   fetch "/$page" | cmp - "$page.html"

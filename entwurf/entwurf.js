@@ -15,9 +15,10 @@ const quizStatus = quiz.querySelector('[role="status"]');
 quiz.addEventListener('submit', event => {
   event.preventDefault();
   const correct = new FormData(quiz).get('zeichen') === 'glasses';
+  quizStatus.classList.toggle('incorrect', !correct);
   quizStatus.textContent = correct
     ? 'Richtig! Hier ist Augenschutz vorgeschrieben.'
-    : 'Noch nicht ganz. Was schützt die abgebildete Brille? Versucht es noch einmal.';
+    : 'Falsch! Was schützt die abgebildete Brille? Versucht es noch einmal.';
   quizStatus.hidden = false;
 });
 

@@ -255,6 +255,7 @@ input { min-height: 42px; }
 textarea { resize: vertical; }
 .demo-form .button { margin-top: 8px; }
 .form-status { margin-top: 12px; color: var(--petrol); font-size: .875rem; }
+.sign-quiz .form-status.incorrect { color: #b42318; }
 .foot { min-height: 76px; }
 
 @media (max-width: 980px) {

@@ -8,6 +8,14 @@ Der vorherige Website-Stand liegt auf dem Branch `archive/moduvate-website-2026-
 
 Mit Node.js ab Version 22.18 im Projektordner `node preview.mjs` ausführen und [die Vorschau](http://127.0.0.1:4173/) öffnen. Tests mit `node --test test.mjs` ausführen.
 
+## Texte der Startseite pflegen
+
+Die redaktionellen Texte in [`content/startseite.json`](content/startseite.json)
+werden beim Docker-Build in die HTML-Vorlage eingesetzt. `node preview.mjs`
+zeigt die Änderungen lokal. Die Werte sind Klartext und werden beim Rendern
+HTML-escaped. Rechtsseiten und Produktbeispiele nutzen ihre bestehenden
+Vorlagen. Der Redaktionszugang unter `/bearbeiten` ist noch nicht angebunden.
+
 ## Docker und Release
 
 ```bash
@@ -19,11 +27,8 @@ bash scripts/test-image.sh moduvate-website:check
 Der Workflow **Website image** prüft Pull Requests und veröffentlicht getestete
 Builds von `main` unter
 `ghcr.io/dream-island-studio/moduvate-website:sha-<commit>` und `:stable`.
-Nach der ersten Veröffentlichung muss ein Paket-Admin in GHCR die Sichtbarkeit
-auf **Public** stellen und einen anonymen Pull prüfen. Bei einem bestehenden
-Paket muss das Repository Schreibzugriff über **Manage Actions access** haben.
-STRATO übernimmt `stable` über seinen Timer, sobald dieser abgenommen und
-aktiviert ist. DNS und HTTPS liegen auf STRATO.
+Das GHCR-Paket bleibt privat. STRATO lädt `stable` alle 15 Minuten mit
+seinem vorhandenen Nur-Lesezugang. DNS und HTTPS liegen auf STRATO.
 
 ## Claude Code in der Cloud
 

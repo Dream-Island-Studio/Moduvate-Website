@@ -16,7 +16,7 @@ createServer(async (req, res) => {
   const route = path.slice(1);
   const file = path === '/' ? 'index.html' : /^(impressum|datenschutz|agb)$/.test(route) ? route + '.html' : route;
   try {
-    if (!/^(index\.html|(impressum|datenschutz|agb)\.html|style\.css|einsatzbereiche\.js|favicon\.svg|assets\/[\w-]+\.(svg|webp|woff2|png))$/.test(file)) throw new Error();
+    if (!/^(index\.html|(impressum|datenschutz|agb)\.html|(?:style|startseite)\.css|einsatzbereiche\.js|favicon\.svg|assets\/[\w-]+\.(svg|webp|woff2|png))$/.test(file)) throw new Error();
     const data = file === 'index.html'
       ? await renderHome()
       : await readFile(new URL(file.endsWith('.png') ? file + '.b64' : file, import.meta.url));

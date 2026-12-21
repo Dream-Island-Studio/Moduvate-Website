@@ -23,7 +23,10 @@ for page in impressum datenschutz agb; do
   fetch "/$page" | cmp - "$page.html"
 done
 fetch /favicon.svg | cmp - favicon.svg
-fetch '/style.css?v=20261217-7' | cmp - style.css
+fetch /style.css | cmp - style.css
+fetch /startseite.css | cmp - startseite.css
+fetch /assets/unterweisung.webp | cmp - assets/unterweisung.webp
+fetch /assets/iso-7010-m004.svg | cmp - assets/iso-7010-m004.svg
 fetch /einsatzbereiche.js | cmp - einsatzbereiche.js
 for name in moduvate dream-island-studio; do
   fetch "/assets/$name.png" | cmp - <(base64 -d "assets/$name.png.b64")

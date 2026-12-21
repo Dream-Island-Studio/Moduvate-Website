@@ -1,76 +1,104 @@
 {
   "seo": {
-    "titel": "Moduvate – Unterweisungen und Lernen für Teams",
-    "beschreibung": "Moduvate macht Pflichtunterweisungen, Einarbeitung und Arbeitssicherheit einfach: kurze Lernpfade am Handy, Nachweise mit Unterschrift und eine Verwaltung, die mitdenkt."
+    "beschreibung": "Mit Moduvate organisiert ihr Pflichtunterweisungen, Einarbeitung und Schulungen. Erstellt eigene Lernpfade, dokumentiert Abschlüsse und baut eure Kundenakademie auf.",
+    "titel": "Moduvate – Unterweisungen, Kundenakademie und Schule"
   },
   "einstieg": {
-    "rubrik": "Lernplattform für Unternehmen",
-    "titel": "Betriebliches Lernen",
-    "hervorhebung": "an einem Ort.",
-    "einleitung": "Mit Moduvate erstellt ihr Lernpfade für Einarbeitung, Schulungen Pflichtunterweisungen und mehr. Alles auf einem Blick. Moldular und motivierend.",
-    "button": "Vorführung anfragen"
+    "titel": "Wissen vermitteln.",
+    "hervorhebung": "Abläufe vereinfachen.",
+    "button": "Demo anfragen",
+    "einleitung": "Von der ersten Sicherheitsunterweisung bis zur eigenen Kundenakademie. Mit Moduvate verbindet ihr Lernen, Wissen und betriebliche Abläufe auf einer modularen Plattform.",
+    "hinweis": "Wir zeigen euch die Module, die euch interessieren."
   },
-  "vorteile": {
-    "rubrik": "Warum Moduvate",
-    "abschnittstitel": "Weniger Papier, mehr Sicherheit im Alltag.",
-    "kartentitel": "Lernen in Minuten",
-    "text": "Kurze Sessions statt lange Vorträge. Jede Person lernt, wann es gerade passt, am Handy oder am Rechner.",
-    "kartentitel2": "Nachweise inklusive",
-    "text2": "Abschlüsse, Unterschriften und Praxistermine werden festgehalten und sind jederzeit abrufbar.",
-    "kartentitel3": "Spielerisch dranbleiben",
-    "text3": "Memory, Zuordnungen, Wissensduelle und Belohnungen sorgen dafür, dass Wissen länger hängen bleibt.",
-    "kartentitel4": "Gehostet in Deutschland",
-    "text4": "Eure Daten liegen auf Servern in Deutschland, getrennt für jede Firma. Auf Wunsch auch auf Ihren lokalen Servern."
+  "editor": {
+    "titel": "Modular lernen.",
+    "hervorhebung": "Motiviert bleiben.",
+    "name": "In Moduvate stecken „modular“ und „",
+    "motivation": "“. Kurze Etappen machen Fortschritte sichtbar und motivieren zum Weitermachen.",
+    "knoten": "steht jeder Knoten für einen Lernschritt. Ihr verbindet die Knoten und legt fest, welche Schritte aufeinander aufbauen und wo euer Team wählen kann.",
+    "text": "Für einen pädagogisch sinnvollen Lernpfad kombiniert ihr verschiedene Bausteine. Ein Video erklärt die Regel, eine interaktive Übung vertieft das Wissen und eine Aufgabe vor Ort bringt es in die Praxis."
   },
-  "mitarbeitende": {
-    "rubrik": "Für Mitarbeitende",
-    "abschnittstitel": "Der nächste Schritt ist immer klar.",
-    "text": "Beim Öffnen sieht jede Person sofort, welcher Lernpfad als Nächstes dran ist und wie lange er ungefähr dauert.\n\t\t\t\t\t\t\t\tFristen und offene Wiederholungen stehen gleich daneben.",
-    "stichpunkt": "Läuft im Browser, ohne App-Installation",
-    "stichpunkt2": "Fortschritt wird automatisch gespeichert",
-    "stichpunkt3": "Fragen direkt an die Führungskraft stellen"
+  "module": {
+    "abschnittstitel": "Eine Plattform. Eure Module.",
+    "text": "Wählt die Module und Services, die ihr heute braucht. Wenn sich eure Anforderungen ändern, könnt ihr weitere Module hinzufügen."
   },
-  "lernbausteine": {
-    "rubrik": "Lernbausteine",
-    "abschnittstitel": "Mehr als Multiple Choice.",
-    "text": "Lückentexte, Reihenfolgen, Hotspots auf Fotos, Memory, Grundrisse, Videos und kleine Simulationen: Inhalte\n\t\t\t\t\t\t\t\tlassen sich so zeigen, wie sie im Betrieb wirklich vorkommen.",
-    "stichpunkt": "Fertige Bibliotheken für typische Unterweisungen",
-    "stichpunkt2": "KI-Assistent hilft beim Erstellen eigener Inhalte",
-    "stichpunkt3": "Import aus SCORM, Moodle und H5P"
+  "arbeitsschutz": {
+    "titel": "Arbeitsschutz im Blick",
+    "text": "Plant Sicherheitsunterweisungen für euer Team und legt fest, wann ihr sie wiederholt. Ihr seht, wer noch unterschreiben muss und wo der Nachweis liegt."
   },
-  "nachweise": {
-    "rubrik": "Nachweise",
-    "abschnittstitel": "Unterschrieben, abgelegt, fertig.",
-    "text": "Wo eine Unterschrift nötig ist, unterschreiben Lernende und verantwortliche Person direkt auf dem Gerät oder\n\t\t\t\t\t\t\t\tladen einen Papierbogen hoch. Alles landet automatisch bei den Nachweisen.",
-    "stichpunkt": "Digitale oder Papier-Unterschrift",
-    "stichpunkt2": "Praxistermine mit Bestätigung",
-    "stichpunkt3": "Export für Prüfungen und Audits"
+  "einarbeitung": {
+    "titel": "Ein klarer Plan für die ersten Tage",
+    "text": "Neue Mitarbeitende wissen vom ersten Tag an, was sie selbst lernen können und wann sie jemand vor Ort einweist. Ihr stellt den Ablauf passend zur Abteilung zusammen."
   },
-  "fuehrungskraefte": {
-    "rubrik": "Für Führungskräfte",
-    "abschnittstitel": "Rückfragen da beantworten, wo sie entstehen.",
-    "text": "Bleibt jemand an einer Aufgabe hängen, sieht die Führungskraft genau die Seite und die Eingaben dazu und kann\n\t\t\t\t\t\t\t\tdirekt antworten oder einen passenden Lernbaustein mitschicken.",
-    "stichpunkt": "Team-Übersicht mit offenen Pflichten",
-    "stichpunkt2": "Rollen und Zuständigkeiten je Abteilung",
-    "stichpunkt3": "Lernpfade je Abteilung als Pflicht oder freiwillig"
+  "weiterbildung": {
+    "titel": "Fachwissen im Team weitergeben",
+    "text": "Im Editor wählt ihr aus vielen Lernbausteinen. Kombiniert zum Beispiel ein Video mit einer interaktiven Fotoaufgabe und einem Quiz. Euer Team übt an echten Fällen und bekommt direkt Rückmeldung."
   },
-  "einsatzbereiche": {
-    "abschnittstitel": "Wofür ihr Moduvate einsetzen könnt",
-    "kartentitel": "Einarbeitung",
-    "text": "Gebt neuen Mitarbeitenden einen Lernpfad für ihre ersten Tage, von der Einführung bis zu den Abläufen in der Abteilung.",
-    "kartentitel2": "Schulung und Weiterbildung",
-    "text2": "Bündelt Fachwissen und interne Prozesse in kurzen Lernbausteinen, die eure Teams im Arbeitsalltag nutzen können.",
-    "kartentitel3": "Pflichtunterweisungen",
-    "text3": "Weist Unterweisungen zu, behaltet Fristen im Blick und legt die Nachweise zentral ab.",
-    "kartentitel4": "Kundenakademie",
-    "text4": "Zeigt euren Kunden, wie sie eure Produkte einsetzen. Stellt Anleitungen, kurze Schulungen und wiederkehrende Arbeitsschritte zentral bereit.",
-    "kartentitel5": "Moduvate für Schulen",
-    "text5": "Geplant sind Bereiche für Klassen und Lehrkräfte, um Stundenpläne, Lerninhalte und Aufgaben zu organisieren.",
-    "kartentitel6": "Dateien und Office-Anwendungen",
-    "text6": "Dateien zentral ablegen und teilen. Geplant ist außerdem, Texte, Tabellen und Präsentationen direkt in Moduvate zu bearbeiten."
+  "prozesse": {
+    "titel": "Arbeitsschritte verständlich erklären",
+    "text": "Zeigt mit Fotos, kurzen Texten und Checklisten, wie ein Vorgang abläuft. So kann euer Team direkt am Arbeitsplatz nachsehen, worauf es bei jedem Schritt ankommt."
+  },
+  "akademie": {
+    "titel": "Eure eigene Kundenakademie",
+    "text": "Bietet euren Kunden eine Akademie unter eurem Firmennamen an. Dort finden sie zu jedem Produkt die passende Anleitung und können Schritt für Schritt nachsehen, wie sie ihre Maschine warten."
+  },
+  "schule": {
+    "titel": "Stundenplan und Unterricht",
+    "text": "Mit Moduvate könnt ihr eure bisherige Stundenplan-App ersetzen. Jede Klasse sieht, wann und wo der Unterricht stattfindet. Lehrkräfte stellen Aufgaben bereit und übernehmen Lerninhalte aus Moodle."
+  },
+  "planung": {
+    "titel": "Weitere Module in Planung",
+    "wartung": "Seht für jede Maschine, wann die nächste Wartung ansteht, wer sie übernimmt und welche Arbeiten schon erledigt sind.",
+    "personal": "Findet heraus, wer für eine Aufgabe qualifiziert ist und welche Nachweise demnächst erneuert werden müssen.",
+    "einkauf": "Vergleicht Preise und Lieferzeiten eurer Lieferanten. Verfolgt jede Bestellung von der Freigabe bis zum Wareneingang."
+  },
+  "ablauf": {
+    "titel": "Unterweisungen im Arbeitsalltag.",
+    "text": "Wie läuft eine Sicherheitsunterweisung für neue Mitarbeitende im Lager ab? So kommt ihr in drei Schritten von der ersten Aufgabe zum Nachweis.",
+    "titel1": "Lernpfad im Editor erstellen",
+    "text1": "Wählt aus vielen Lernbausteinen, von Videos und Quizfragen bis zu interaktiven Fotos und Simulationen. Legt fest, wer bis wann teilnehmen soll.",
+    "titel2": "Im eigenen Tempo lernen",
+    "text2": "Euer Team lernt am Smartphone oder Rechner und bekommt direkt Rückmeldung zum Quiz. Moduvate speichert den Fortschritt automatisch.",
+    "titel3": "Abschluss nachweisen",
+    "text3": "Beide Beteiligten unterschreiben nach der Einweisung. Den Nachweis könnt ihr für Prüfungen exportieren."
+  },
+  "team": {
+    "titel": "Wer braucht noch Unterstützung?",
+    "text": "Mara ist neu im Wareneingang. Die Einführung hat sie schon abgeschlossen. Jetzt lernt sie, wie sie eine Lieferung prüft. Ihr seht, dass ihre Einweisung vor Ort noch aussteht."
+  },
+  "praxis": {
+    "titel": "Vom Quiz zur Unterschrift.",
+    "text": "Bevor Mara ihre erste Lieferung prüft, lernt sie die Sicherheitszeichen in der Halle kennen. Wie würdet ihr die folgende Frage beantworten?",
+    "quiz": "Sicherheitszeichen erkennen",
+    "frage": "Mara sieht dieses Zeichen am Eingang zur Werkhalle. Prüft eure Antwort direkt im Quiz.",
+    "nachweis": "Einweisung bestätigen",
+    "beispiel": "Jonas zeigt Mara im Lager, wie sie eine Lieferung prüft. Anschließend unterschreiben beide den Nachweis.",
+    "hinweis": "Ihr könnt direkt auf dem Gerät unterschreiben oder den unterschriebenen Papierbogen hochladen."
+  },
+  "betrieb": {
+    "titel": "Ihr entscheidet, wo Moduvate läuft.",
+    "hosting": "Hosting bei uns oder bei euch",
+    "text": "Wir betreiben Moduvate auf unseren Servern in Deutschland. Wenn ihr das Hosting selbst übernehmen möchtet, läuft Moduvate in eurer eigenen IT-Infrastruktur.",
+    "ki": "Claude oder eure eigene KI",
+    "assistent": "Claude kann euch beim Erstellen von Lerninhalten helfen. Wenn eure KI auf einem eigenen Server läuft, verbindet ihr sie in den Einstellungen mit Moduvate."
+  },
+  "faq": {
+    "titel": "Häufige Fragen",
+    "frage1": "Welche Lernbausteine bietet der Editor?",
+    "antwort1": "Ihr könnt Videos, Lückentexte, Zuordnungen, Memory, interaktive Fotos, Grundrisse und kleine Simulationen kombinieren. Auf einem Foto aus eurer Halle kann euer Team zum Beispiel Gefahrenstellen markieren oder auf dem Grundriss den nächsten Notausgang finden.",
+    "frage2": "Können wir vorhandene Unterlagen nutzen?",
+    "antwort2": "Ja. Aus einer Arbeitsanweisung könnt ihr zum Beispiel einen Lernpfad mit Fotos aus eurem Betrieb, einem kurzen Video und passenden Fragen erstellen.",
+    "frage3": "Ist Moduvate mit Moodle kompatibel?",
+    "antwort3": "Ja. Ihr könnt Lerninhalte aus Moodle importieren und in Moduvate weiterverwenden. Auch SCORM-Pakete und interaktive H5P-Inhalte lassen sich importieren.",
+    "frage4": "Braucht unser Team eine App?",
+    "antwort4": "Nein. Eure Mitarbeitenden öffnen den Lernpfad direkt im Browser auf dem Smartphone oder am Rechner.",
+    "frage5": "Womit fangen wir am besten an?",
+    "antwort5": "Wählt eine Aufgabe, die ihr häufig erklärt, etwa die Prüfung einer Lieferung. Legt fest, was neue Mitarbeitende selbst üben können und was ihr ihnen vor Ort zeigt.",
+    "frage6": "Was passiert nach der Demo-Anfrage?",
+    "antwort6": "Wir melden uns per E-Mail und vereinbaren einen Termin mit euch. Für die Demo braucht ihr nur einen Browser. Wenn ihr mögt, bringt eine Frage aus eurem Arbeitsalltag mit."
   },
   "kontakt": {
-    "abschnittstitel": "Lernt Moduvate in einer Vorführung kennen",
-    "text": "Erzählt uns, was ihr abbilden möchtet. Wir zeigen euch, wie Lernpfade, Schulungen und Nachweise in Moduvate zusammenspielen."
+    "abschnittstitel": "Wie würdet ihr Moduvate nutzen?",
+    "text": "Wählt ein Thema aus eurem Alltag. In der Demo zeigen wir euch die passenden Module und wie sie zusammenspielen."
   }
 }

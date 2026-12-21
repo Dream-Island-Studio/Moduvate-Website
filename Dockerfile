@@ -6,7 +6,7 @@ RUN node scripts/render-home.mjs > index.html
 
 FROM nginx:stable-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce
 COPY --from=content-builder --chmod=0644 /build/index.html /usr/share/nginx/html/index.html
-COPY --chmod=0644 impressum.html datenschutz.html agb.html favicon.svg style.css einsatzbereiche.js /usr/share/nginx/html/
+COPY --chmod=0644 impressum.html datenschutz.html agb.html favicon.svg style.css startseite.css einsatzbereiche.js /usr/share/nginx/html/
 COPY --chmod=0644 nginx.conf /etc/nginx/conf.d/default.conf
 COPY --chmod=a=rX assets/ /usr/share/nginx/html/assets/
 # Decode the two email signature images for static hosting.

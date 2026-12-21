@@ -10,8 +10,8 @@
 		/>
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 		<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
-		<link rel="stylesheet" href="/style.css?v=20261217-6" />
-		<script src="/einsatzbereiche.js?v=2" defer></script>
+		<link rel="stylesheet" href="/style.css?v=20261217-7" />
+		<script src="/einsatzbereiche.js?v=3" defer></script>
 	</head>
 	<body>
 		<a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -189,8 +189,12 @@
 				<div class="wrap">
 					<div class="use-cases-heading">
 						<h2 id="use-cases-heading">{{einsatzbereiche.abschnittstitel}}</h2>
+						<div class="use-case-controls" hidden>
+							<button type="button" data-direction="-1" aria-controls="use-case-cards" aria-label="Vorherige Einsatzbereiche">←</button>
+							<button type="button" data-direction="1" aria-controls="use-case-cards" aria-label="Nächste Einsatzbereiche">→</button>
+						</div>
 					</div>
-					<div id="use-case-cards" class="points use-case-cards" tabindex="0" role="region" aria-label="Einsatzbereiche. Mit Pfeiltasten blättern und mit der Leertaste pausieren oder fortsetzen.">
+					<div id="use-case-cards" class="points use-case-cards" tabindex="0" role="region" aria-label="Einsatzbereiche. Mit den Pfeiltasten blättern.">
 						<article class="point">
 							<h3>{{einsatzbereiche.kartentitel}}</h3>
 							<p>{{einsatzbereiche.text}}</p>

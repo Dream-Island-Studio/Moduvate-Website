@@ -464,6 +464,25 @@ section {
 .use-cases-heading h2 {
 	margin-bottom: 0;
 }
+.use-case-controls:not([hidden]) {
+	display: flex;
+	gap: 8px;
+}
+.use-case-controls button {
+	display: grid;
+	width: 44px;
+	height: 44px;
+	place-items: center;
+	border: 1px solid currentColor;
+	border-radius: 8px;
+	background: transparent;
+	color: inherit;
+	cursor: pointer;
+	font: inherit;
+}
+.use-case-controls button:hover {
+	background: var(--surface-sunken);
+}
 .use-cases .use-case-cards {
 	grid-template-columns: none;
 	grid-auto-flow: column;

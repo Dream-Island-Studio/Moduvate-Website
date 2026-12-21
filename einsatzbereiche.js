@@ -1,7 +1,6 @@
 const track = document.querySelector('#use-case-cards');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-let playing = !reducedMotion.matches;
-let hovering = false;
+const controls = document.querySelector('.use-case-controls');
 
 function move(direction) {
 	const cards = Array.from(track.children);
@@ -15,26 +14,14 @@ function move(direction) {
 	});
 }
 
+for (const button of controls.querySelectorAll('button')) {
+	button.addEventListener('click', () => move(Number(button.dataset.direction)));
+}
+controls.hidden = false;
+
 track.addEventListener('keydown', event => {
-	if (event.key === ' ') {
-		event.preventDefault();
-		playing = !playing;
-	} else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+	if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
 		event.preventDefault();
 		move(event.key === 'ArrowLeft' ? -1 : 1);
 	}
 });
-reducedMotion.addEventListener('change', event => {
-	playing = !event.matches;
-});
-track.addEventListener('pointerenter', event => {
-	hovering = event.pointerType === 'mouse';
-});
-track.addEventListener('pointerleave', () => {
-	hovering = false;
-});
-window.setInterval(() => {
-	if (playing && !hovering && !document.hidden) {
-		move(1);
-	}
-}, 5200);

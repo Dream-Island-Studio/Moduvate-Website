@@ -135,82 +135,82 @@ h2 { font-size: clamp(2rem, 3.3vw, 2.85rem); line-height: 1.13; letter-spacing: 
 .intro-grid h2 span { display: block; color: var(--action); }
 .intro-grid p { margin-top: 16px; color: var(--muted); }
 .intro-grid strong { color: var(--ink); }
-.editor svg { width: 21px; height: 21px; fill: none; stroke: var(--action); stroke-width: 1.8; }
+.editor { container-type: inline-size; }
+.editor svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.editor figcaption svg { color: var(--action); }
 .path-canvas {
-  --connector: #83aabe;
-  display: grid;
-  justify-items: center;
-  gap: 36px;
-  padding: 28px 20px;
-  background: radial-gradient(#d6e1e9 1px, transparent 1px) center / 16px 16px var(--canvas);
+  padding: 20px 24px 22px;
+  background: radial-gradient(#d3e0ea 0.9px, transparent 1px) center / 14px 14px var(--canvas);
 }
-.path-node {
-  display: grid;
-  align-content: center;
-  gap: 3px;
-  min-width: 0;
-  padding: 12px;
-  border: 1px solid #aecbdd;
-  border-radius: 10px;
-  background: var(--white);
-  font-size: .9rem;
-  font-weight: 650;
-  line-height: 1.36;
-  text-align: center;
-  text-wrap: balance;
-  box-shadow: 0 3px 6px #142b3a08;
-}
-.path-node span { font-size: .77rem; color: var(--action); }
-.path-canvas > .path-node { position: relative; width: min(250px, 100%); }
-.path-canvas > .path-node:last-child { background: #e2f3ee; border-color: #9dcac0; }
-.path-canvas > .path-node:last-child span { color: var(--petrol); }
-.path-choice {
+.path-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 8px; margin-bottom: 14px; }
+.path-heading strong { font-size: 1.12rem; letter-spacing: -.025em; }
+.path-heading span { font-size: .75rem; color: var(--muted); font-weight: 550; }
+.path-list { list-style: none; padding: 0; display: grid; gap: 18px; }
+.path-node, .path-add {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   position: relative;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #c9d8e4;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 2px 4px #142b3a06;
+  font-size: .875rem;
+  line-height: 1.35;
 }
-.path-choice > span {
-  position: absolute;
-  place-self: center;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: 3px 8px;
-  color: var(--muted);
-  background: var(--white);
-  font-size: .75rem;
-  font-weight: 650;
-}
-.path-choice .path-node:first-child { padding-right: 26px; }
-.path-choice .path-node:last-child { padding-left: 26px; }
-.path-choice::before, .path-choice::after {
+.path-node + .path-node::before, .path-add::before {
   content: "";
   position: absolute;
-  left: 25%;
-  right: 25%;
-  height: 17px;
-  border: 2px solid var(--connector);
+  bottom: 100%;
+  left: calc(50% - 3px);
+  width: 6px;
+  height: 19px;
+  background: radial-gradient(circle at 50% 65%, var(--action) 2.5px, transparent 3px), linear-gradient(#96b1c6,#96b1c6) center / 2px 100% no-repeat;
 }
-.path-choice::before { bottom: 100%; border-bottom: 0; border-radius: 9px 9px 0 0; }
-.path-choice::after { top: 100%; border-top: 0; border-radius: 0 0 9px 9px; }
-.path-canvas > .path-node::after {
+.path-node::after {
   content: "";
-  position: absolute;
-  left: calc(50% - 1px);
+  flex: 0 0 10px;
   height: 18px;
-  border-left: 2px solid var(--connector);
+  order: -1;
+  background: radial-gradient(#93a7ba 1.32px, transparent 1.6px) center / 5px 6px;
 }
-.path-canvas > .path-node:first-child::after { top: 100%; }
-.path-canvas > .path-node:last-child::after { bottom: 100%; }
-@media (max-width: 980px) {
-  .path-canvas { padding: 22px 10px; }
-  .path-node { padding: 10px 4px; font-size: .81rem; }
+.path-node div { display: grid; gap: 2px; }
+.path-node strong { color: var(--ink); font-size: .945rem; letter-spacing: -.015em; }
+.path-node small { color: var(--tone); font-weight: 650; }
+.path-node div > span { color: var(--muted); font-size: .755rem; }
+.path-node .kind { width: 38px; height: 38px; padding: 8px; flex: none; background: var(--tint); color: var(--tone); border-radius: 9px; }
+.learn { --tone: #176f65; --tint: #def5ed; }
+.exam { --tone: #216b9f; --tint: #e2f1ff; border-color: var(--action); }
+.practice { --tone: #77521b; --tint: #fff1d8; }
+.sign { --tone: #6649a3; --tint: #eee8ff; }
+.practice, .sign { border-style: dashed; border-color: #9fb6c8; }
+.path-node .actions { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.path-node .edit { display: inline-flex; gap: 5px; align-items: center; padding: 6px 9px; border: 1px solid #bfd0dc; border-radius: 6px; font-size: .72rem; font-weight: 600; }
+.edit svg { width: 14px; height: 14px; }
+.actions > svg { width: 16px; height: 16px; color: var(--muted); }
+.path-node:first-child .actions > svg:first-of-type, .path-node:last-child .actions > svg:last-of-type { opacity: .3; }
+.path-add { margin-top: 18px; padding: 9px; justify-content: center; gap: 6px; color: var(--action); font-size: .8rem; font-weight: 650; }
+@container (max-width: 554px) {
+  .path-canvas { padding: 16px; }
+  .path-node { gap: 8px; padding: 10px; }
+  .path-node .actions { gap: 6px; }
+  .edit span { display: none; }
+  .path-node .edit { padding: 6px; }
+  .path-node strong { font-size: .88rem; }
 }
-@media (max-width: 390px) {
-  .path-node { font-size: .75rem; }
-  .path-choice > span { padding: 2px 4px; font-size: .68rem; }
-  .path-choice .path-node:first-child { padding-right: 18px; }
-  .path-choice .path-node:last-child { padding-left: 18px; }
+@container (max-width: 430px) {
+  .path-canvas { padding: 14px 10px; }
+  .path-heading { display: grid; padding-left: 4px; }
+  .path-node { gap: 7px; padding: 10px 8px; }
+  .path-node .kind { width: 30px; height: 30px; padding: 6px; }
+  .path-node strong { font-size: .825rem; }
+  .path-node div > span { font-size: .71rem; }
+  .path-node .actions > svg { display: none; }
+}
+@container (max-width: 335px) {
+  .path-node::after { display: none; }
+  .path-node .edit { padding: 3px; border: 0; }
 }
 .process li { position: relative; }
 .process li:not(:last-child)::after {

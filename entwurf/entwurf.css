@@ -192,3 +192,64 @@ textarea { resize: vertical; }
   .process { gap: 12px; }
   .process li, .demo-form { padding: 18px; }
 }
+
+.practice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.practice-card {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.practice-card > p:not(.label) {
+  margin-top: 8px;
+  color: var(--muted);
+}
+.sign-quiz, .record {
+  margin-block: 16px;
+  padding: 16px;
+  border-radius: 8px;
+  background: var(--canvas);
+}
+.sign-quiz fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.sign-quiz legend { margin-bottom: 12px; font-size: .9rem; font-weight: 700; }
+.sign-question { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.sign-options { display: grid; gap: 4px; font-size: .875rem; }
+.sign-options label { display: flex; align-items: center; gap: 8px; min-height: 28px; cursor: pointer; }
+.sign-options input { width: auto; min-height: 0; margin: 0; accent-color: var(--action); }
+.secondary { margin-top: 12px; border-color: var(--action); background: var(--white); color: var(--action); }
+.secondary:hover { background: var(--ice); }
+.record-title, .record dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 12px;
+}
+.record-title > span, .record dd { color: var(--petrol); font-size: .8rem; font-weight: 700; }
+.record dl { margin: 12px 0 0; }
+.record dl > div { padding-block: 9px; border-top: 1px solid var(--line); font-size: .85rem; }
+.record dt span { display: block; color: var(--muted); font-size: .75rem; }
+.record dd { margin: 0; }
+.hosting {
+  margin-top: 24px;
+  padding: 18px 24px;
+  border-left: 4px solid var(--petrol);
+  border-radius: 8px;
+  background: var(--ice);
+}
+.hosting h3 { font-size: 1rem; }
+.hosting p { margin-top: 4px; color: var(--muted); font-size: .9rem; }
+#fragen { padding-top: 16px; }
+
+@media (max-width: 760px) {
+  .practice-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .practice-card { padding: 18px; }
+}

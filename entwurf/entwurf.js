@@ -26,3 +26,39 @@ quiz.addEventListener('change', () => {
 });
 
 quiz.querySelector('button').disabled = false;
+
+const tabList = document.querySelector('.module-tabs');
+const tabs = Array.from(tabList.querySelectorAll('[role="tab"]'));
+const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+
+function showModule(index) {
+  tabs.forEach((tab, i) => {
+    const active = i === index;
+    tab.setAttribute('aria-selected', String(active));
+    tab.tabIndex = active ? 0 : -1;
+    panels[i].hidden = !active;
+  });
+}
+
+tabs.forEach((tab, index) => {
+  const panel = panels[index];
+  panel.setAttribute('role', 'tabpanel');
+  panel.setAttribute('aria-labelledby', tab.id);
+  panel.tabIndex = 0;
+  tab.addEventListener('click', () => showModule(index));
+  tab.addEventListener('keydown', event => {
+    const next = {
+      ArrowRight: (index + 1) % tabs.length,
+      ArrowLeft: (index + tabs.length - 1) % tabs.length,
+      Home: 0,
+      End: tabs.length - 1
+    }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    showModule(next);
+    tabs[next].focus();
+  });
+});
+
+showModule(0);
+tabList.hidden = false;

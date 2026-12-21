@@ -14,9 +14,9 @@
     <div class="wrap top">
       <a href="#oben" class="logo"><img src="../assets/moduvate.svg" alt="Moduvate" width="172" height="37"></a>
       <nav aria-label="Hauptnavigation">
-        <a href="#ablauf">Ablauf</a>
-        <a href="#einblick">Teamübersicht</a>
-        <a href="#module">Akademie &amp; Schule</a>
+        <a href="#module">Module</a>
+        <a href="#ablauf">Unterweisungen</a>
+        <a href="#lernbeispiele">Quiz</a>
         <a href="#fragen">FAQ</a>
       </nav>
       <a class="button primary header-action" href="#demo">Demo anfragen <span class="cta-arrow" aria-hidden="true"></span></a>
@@ -27,8 +27,8 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <h1>Unterweisungen, die im Betrieb <em>ankommen.</em></h1>
-          <p class="hero-description">Mit Moduvate plant ihr Pflichtunterweisungen und arbeitet neue Mitarbeitende ein. Euer Team lernt in kurzen Etappen. Ihr seht, welche Fristen anstehen und welche Nachweise noch fehlen.</p>
+          <h1>Wissen vermitteln. <em>Abläufe vereinfachen.</em></h1>
+          <p class="hero-description">Von der ersten Sicherheitsunterweisung bis zur eigenen Kundenakademie. Mit Moduvate verbindet ihr Lernen, Wissen und betriebliche Abläufe auf einer modularen Plattform.</p>
           <a class="button primary" href="#demo">Demo anfragen <span class="cta-arrow" aria-hidden="true"></span></a>
           <p class="cta-note">Wir zeigen euch die Module, die euch interessieren.</p>
         </div>
@@ -44,10 +44,174 @@
       </div>
     </section>
 
-    <section id="ablauf" class="section wrap">
+    <section class="section wrap" id="moduvate">
       <div class="intro-grid">
         <h2>Modular lernen. <span>Motiviert bleiben.</span></h2>
         <p>In Moduvate stecken „modular“ und das englische Wort „<span lang="en">motivate</span>“. Nach jedem kurzen Modul sieht euer Team, was es schon geschafft hat und wo es beim nächsten Mal weitermacht.</p>
+      </div>
+    </section>
+
+    <section class="section modules" id="module" aria-labelledby="module-titel">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="module-titel">Eine Plattform. Eure Module.</h2>
+          <p>Wählt die Module und Services, die ihr heute braucht. Wenn sich eure Anforderungen ändern, könnt ihr weitere Module hinzufügen.</p>
+        </div>
+        <div class="module-tabs" role="tablist" aria-label="Modul auswählen" hidden>
+          <button type="button" role="tab" id="tab-arbeitsschutz" aria-controls="arbeitsschutz" aria-selected="true" tabindex="0">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3.5 5.5V12q0 6 8.5 10 8.5-4 8.5-10V5.5Z"/><path d="m8 12 3 3 5-6"/></svg>
+            <span>Arbeitssicherheit &amp; Pflichtunterweisungen</span>
+          </button>
+          <button type="button" role="tab" id="tab-einarbeitung" aria-controls="einarbeitung" aria-selected="false" tabindex="-1">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a7 6 0 0 1 14 0v2M19 6v6m-3-3h6"/></svg>
+            <span>Einarbeitung &amp; Onboarding</span>
+          </button>
+          <button type="button" role="tab" id="tab-weiterbildung" aria-controls="weiterbildung" aria-selected="false" tabindex="-1">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v6q6 5 12 0v-6m4-2v7"/></svg>
+            <span>Schulung &amp; Weiterbildung</span>
+          </button>
+          <button type="button" role="tab" id="tab-arbeitsanweisungen" aria-controls="arbeitsanweisungen" aria-selected="false" tabindex="-1">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="18" rx="2"/><rect x="8" y="2" width="8" height="5" rx="1"/><path d="m7 12 1 1 2-2m3 1h4M7 17l1 1 2-2m3 1h4"/></svg>
+            <span>Arbeitsanweisungen &amp; Prozesse</span>
+          </button>
+          <button type="button" role="tab" id="tab-kundenakademie" aria-controls="kundenakademie" aria-selected="false" tabindex="-1">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 20V4h4l2 9 6-4v4l6-4v11H3Zm4-4v1m5-1v1m5-1v1"/></svg>
+            <span>Kundenakademie</span>
+          </button>
+          <button type="button" role="tab" id="tab-schule" aria-controls="schule" aria-selected="false" tabindex="-1">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M7 14h2m4 0h4M7 17h2"/></svg>
+            <span>Schule &amp; Bildung</span>
+          </button>
+        </div>
+        <article class="module-panel" id="arbeitsschutz">
+          <div>
+            <h3>Arbeitsschutz im Blick</h3>
+            <p>Plant Sicherheitsunterweisungen für euer Team und legt fest, wann ihr sie wiederholt. Ihr seht, wer noch unterschreiben muss und wo der Nachweis liegt.</p>
+            <a class="button secondary" href="#demo">Demo anfragen <span class="cta-arrow" aria-hidden="true"></span></a>
+          </div>
+          <figure class="module-example">
+            <figcaption>Unterweisungen im Lager<span>Beispiel</span></figcaption>
+            <div class="module-body">
+              <h4>Persönliche Schutzausrüstung</h4>
+              <ul>
+                <li><span>Sicherheitszeichen erkennen</span><small>Erledigt</small></li>
+                <li><span>Einweisung vor Ort</span><small>Unterschrift offen</small></li>
+                <li><span>Nächste Unterweisung</span><small>15. März</small></li>
+              </ul>
+            </div>
+          </figure>
+        </article>
+        <article class="module-panel" id="einarbeitung">
+          <div>
+            <h3>Ein klarer Plan für die ersten Tage</h3>
+            <p>Neue Mitarbeitende wissen vom ersten Tag an, was sie selbst lernen können und wann sie jemand vor Ort einweist. Ihr stellt den Ablauf passend zur Abteilung zusammen.</p>
+            <a class="button secondary" href="#demo">Demo anfragen <span class="cta-arrow" aria-hidden="true"></span></a>
+          </div>
+          <figure class="module-example">
+            <figcaption>Einstieg im Wareneingang<span>Beispiel</span></figcaption>
+            <div class="module-body">
+              <h4>Maras erste Woche</h4>
+              <ul>
+                <li><span>Das Team kennenlernen</span><small>Montag</small></li>
+                <li><span>Lieferungen prüfen</span><small>Dienstag</small></li>
+                <li><span>Erste Lieferung begleiten</span><small>Mittwoch</small></li>
+              </ul>
+            </div>
+          </figure>
+        </article>
+        <article class="module-panel" id="weiterbildung">
+          <div>
+            <h3>Fachwissen im Team weitergeben</h3>
+            <p>Kombiniert kurze Videos mit Übungen und Wissensfragen. So können eure Mitarbeitenden neue Situationen durchspielen und bekommen direkt Rückmeldung.</p>
+            <a class="button secondary" href="#demo">Demo anfragen <span class="cta-arrow" aria-hidden="true"></span></a>
+          </div>
+          <figure class="module-example">
+            <figcaption>Interne Schulung<span>Beispiel</span></figcaption>
+            <div class="module-body">
+              <h4>Reklamationen bearbeiten</h4>
+              <ul>
+                <li><span>Kundengespräch ansehen</span><small>Video</small></li>
+                <li><span>Fehler im Auftrag finden</span><small>Übung</small></li>
+                <li><span>Lösung auswählen</span><small>Quiz</small></li>
+              </ul>
+            </div>
+          </figure>
+        </article>
+        <article class="module-panel" id="arbeitsanweisungen">
+          <div>
+            <h3>Arbeitsschritte verständlich erklären</h3>
+            <p>Zeigt mit Fotos, kurzen Texten und Checklisten, wie ein Vorgang abläuft. So kann euer Team direkt am Arbeitsplatz nachsehen, worauf es bei jedem Schritt ankommt.</p>
+            <a class="button secondary" href="#demo">Demo anfragen <span class="cta-arrow" aria-hidden="true"></span></a>
+          </div>
+          <figure class="module-example">
+            <figcaption>Arbeitsanweisung<span>Beispiel</span></figcaption>
+            <div class="module-body">
+              <h4>Wareneingang prüfen</h4>
+              <ul>
+                <li><span>Lieferung mit Bestellung abgleichen</span><small>01</small></li>
+                <li><span>Verpackung kontrollieren</span><small>02</small></li>
+                <li><span>Abweichungen festhalten</span><small>03</small></li>
+              </ul>
+            </div>
+          </figure>
+        </article>
+        <article class="module-panel" id="kundenakademie">
+          <div>
+            <h3>Eure eigene Kundenakademie</h3>
+            <p>Bietet euren Kunden eine Akademie unter eurem Firmennamen an. Dort finden sie zu jedem Produkt die passende Anleitung und können Schritt für Schritt nachsehen, wie sie ihre Maschine warten.</p>
+            <a class="button secondary" href="#demo">Demo anfragen <span class="cta-arrow" aria-hidden="true"></span></a>
+          </div>
+          <figure class="module-example">
+            <figcaption>
+              Musterwerk Akademie
+              <span>Beispiel</span>
+            </figcaption>
+            <div class="module-body">
+              <h4>Verpackungsmaschine M 200</h4>
+              <ul>
+                <li><span>Erste Inbetriebnahme</span><small>Video</small></li>
+                <li><span>Folienrolle wechseln</span><small>Anleitung</small></li>
+                <li><span>Monatliche Wartung</span><small>Checkliste</small></li>
+              </ul>
+            </div>
+          </figure>
+        </article>
+        <article class="module-panel" id="schule">
+          <div>
+            <h3>Stundenplan und Unterricht</h3>
+            <p>Mit Moduvate könnt ihr eure bisherige Stundenplan-App ersetzen. Jede Klasse sieht, wann und wo der Unterricht stattfindet. Lehrkräfte stellen Aufgaben bereit und übernehmen Lerninhalte aus Moodle.</p>
+            <a class="button secondary" href="#demo">Demo anfragen <span class="cta-arrow" aria-hidden="true"></span></a>
+          </div>
+          <figure class="module-example timetable">
+            <figcaption>
+              Stundenplan
+              <span>Beispiel</span>
+            </figcaption>
+            <div class="module-body">
+              <h4>Montag · Klasse 8b</h4>
+              <ul>
+                <li><time>08:00</time><span>Mathematik</span><small>Raum 203</small></li>
+                <li><time>08:50</time><span>Englisch</span><small>Raum 104</small></li>
+                <li><time>09:55</time><span>Biologie</span><small>Labor 2</small></li>
+              </ul>
+            </div>
+          </figure>
+        </article>
+        <aside class="roadmap" aria-labelledby="roadmap-title">
+          <h3 id="roadmap-title">Weitere Module in Planung</h3>
+          <ul>
+            <li><strong>Wartungsmanagement</strong> Wartungstermine planen und Aufträge nachverfolgen</li>
+            <li><strong>Personal</strong> Qualifikationen und Personalunterlagen verwalten</li>
+            <li><strong>Einkauf</strong> Bedarf melden und Bestellungen freigeben</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="ablauf" class="section wrap">
+      <div class="section-heading">
+        <h2>Unterweisungen im Arbeitsalltag.</h2>
+        <p>Wie läuft eine Sicherheitsunterweisung für neue Mitarbeitende im Lager ab? So kommt ihr in drei Schritten von der ersten Aufgabe zum Nachweis.</p>
       </div>
       <ol class="process">
         <li>
@@ -144,55 +308,6 @@
       </div>
     </section>
 
-    <section class="section modules" id="module" aria-labelledby="module-titel">
-      <div class="wrap">
-        <div class="section-heading">
-          <h2 id="module-titel">Wählt die Module, die ihr braucht.</h2>
-          <p>Kombiniert Module und Services nach Bedarf. So könnt ihr eure internen Schulungen um eine Kundenakademie ergänzen oder als Schule gezielt den digitalen Stundenplan nutzen.</p>
-        </div>
-        <div class="module-grid">
-          <article id="kundenakademie">
-            <h3>Eure eigene Kundenakademie</h3>
-            <p>Bietet euren Kunden eine Akademie unter eurem Firmennamen an. Dort finden sie zu jedem Produkt die passende Anleitung und können Schritt für Schritt nachsehen, wie sie ihre Maschine warten.</p>
-            <figure class="module-example">
-              <figcaption>
-                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 20V4h4l2 9 6-4v4l6-4v11H3Zm4-4v1m5-1v1m5-1v1"/></svg>
-                Musterwerk Akademie
-                <span>Beispiel</span>
-              </figcaption>
-              <div class="module-body">
-                <h4>Verpackungsmaschine M 200</h4>
-                <ul>
-                  <li><span>Erste Inbetriebnahme</span><small>Video</small></li>
-                  <li><span>Folienrolle wechseln</span><small>Anleitung</small></li>
-                  <li><span>Monatliche Wartung</span><small>Checkliste</small></li>
-                </ul>
-              </div>
-            </figure>
-          </article>
-          <article id="schule">
-            <h3>Stundenplan und Unterricht</h3>
-            <p>Mit Moduvate könnt ihr eure bisherige Stundenplan-App ersetzen. Jede Klasse sieht, wann und wo der Unterricht stattfindet. Lehrkräfte stellen Aufgaben bereit und übernehmen Lerninhalte aus Moodle.</p>
-            <figure class="module-example timetable">
-              <figcaption>
-                <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M7 14h2m4 0h4M7 17h2"/></svg>
-                Stundenplan
-                <span>Beispiel</span>
-              </figcaption>
-              <div class="module-body">
-                <h4>Montag · Klasse 8b</h4>
-                <ul>
-                  <li><time>08:00</time><span>Mathematik</span><small>Raum 203</small></li>
-                  <li><time>08:50</time><span>Englisch</span><small>Raum 104</small></li>
-                  <li><time>09:55</time><span>Biologie</span><small>Labor 2</small></li>
-                </ul>
-              </div>
-            </figure>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <section class="deployment" aria-labelledby="betrieb-titel">
       <div class="wrap">
         <h2 id="betrieb-titel">Ihr entscheidet, wo Moduvate läuft.</h2>
@@ -224,7 +339,7 @@
       <div class="wrap demo-grid">
         <div>
           <h2>Wie würdet ihr Moduvate nutzen?</h2>
-          <p>In der Demo zeigen wir euch an einem Beispiel, wie ihr eine Unterweisung organisiert, eure Kundenakademie aufbaut oder den Schulalltag plant. Ihr wählt das Thema.</p>
+          <p>Wählt ein Thema aus eurem Alltag. In der Demo zeigen wir euch die passenden Module und wie sie zusammenspielen.</p>
         </div>
         <form class="demo-form" method="post">
           <h3>Demo anfragen</h3>

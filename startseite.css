@@ -95,6 +95,18 @@ h1 em { display: block; color: var(--action); font-style: normal; }
 .cta-note { margin-top: 12px; color: var(--muted); font-size: .875rem; }
 .hero-visual { position: relative; padding-bottom: 38px; }
 .hero-visual > img { width: 100%; height: clamp(320px, 35vw, 440px); border-radius: 16px; object-fit: cover; object-position: center 38%; }
+.image-credit {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 3px 7px;
+  border-radius: 5px;
+  color: var(--white);
+  background: rgb(20 43 58 / 78%);
+  font-size: .6875rem;
+  font-weight: 550;
+  line-height: 1.4;
+}
 .hero-card {
   position: absolute;
   right: 24px;
